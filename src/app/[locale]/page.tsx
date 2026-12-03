@@ -3,18 +3,14 @@ import { hasLocale } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
-import { CustomCursor } from "@/components/atoms/custom-cursor"
-import { DotField } from "@/components/atoms/dot-field"
 import { JsonLd } from "@/components/atoms/json-ld"
-import { PageGrid } from "@/components/atoms/page-grid"
-import { ContactCtaSection } from "@/components/organisms/contact-cta-section"
-import { FeaturedStackSection } from "@/components/organisms/featured-stack-section"
-import { HeroSection } from "@/components/organisms/hero-section"
-import { ProfileDetailSection } from "@/components/organisms/profile-detail-section"
-import { ProjectsSection } from "@/components/organisms/projects-section"
-import { SectionRail } from "@/components/organisms/section-rail"
-import { SiteDock } from "@/components/organisms/site-dock"
-import { PageMotion } from "@/components/providers/page-motion"
+import { ContactSection } from "@/components/editorial/contact-section"
+import { Cover } from "@/components/editorial/cover"
+import { Masthead } from "@/components/editorial/masthead"
+import { ProfileSection } from "@/components/editorial/profile-section"
+import { ProjectsSection } from "@/components/editorial/projects-section"
+import { ED_CONTAINER } from "@/components/editorial/section-head"
+import { StackSection } from "@/components/editorial/stack-section"
 import { routing, type Locale } from "@/i18n/routing"
 import { buildPageMetadata, getHomeJsonLd } from "@/lib/seo"
 
@@ -55,22 +51,16 @@ export default async function HomePage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: "metadata" })
 
   return (
-    <div className="relative min-h-full">
+    <div className="ed min-h-full text-[17px] leading-relaxed">
       <JsonLd data={getHomeJsonLd(locale, t("ogSiteName"))} />
-      <DotField />
-      <SiteDock />
-      <SectionRail />
-      <CustomCursor />
-      <PageMotion />
-      <PageGrid className="relative z-10">
-        <main data-snap className="contents">
-          <HeroSection />
-          <ProfileDetailSection />
-          <ProjectsSection />
-          <FeaturedStackSection />
-          <ContactCtaSection />
-        </main>
-      </PageGrid>
+      <Masthead />
+      <main className={ED_CONTAINER}>
+        <Cover />
+        <ProfileSection />
+        <ProjectsSection />
+        <StackSection />
+      </main>
+      <ContactSection />
     </div>
   )
 }

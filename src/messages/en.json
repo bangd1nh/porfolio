@@ -518,5 +518,80 @@
       "rateLimited": "Too many questions in a short time. Please wait a minute.",
       "challenge": "Couldn't verify your browser. Reload the page and try again."
     }
+  },
+  "editorial": {
+    "masthead": {
+      "tagline": "Engineering notebook · Da Nang, GMT+7",
+      "home": "Back to top",
+      "language": "Language"
+    },
+    "cover": {
+      "kicker": "§ 00 — Fullstack Developer",
+      "note": "↑ what I do every day at UC Talent Labs",
+      "cv": "View resume",
+      "toc": "In this issue"
+    },
+    "figure": {
+      "label": "Figure 1",
+      "contributions": "GitHub contributions in the last 6 months",
+      "chartLabel": "{count} GitHub contributions per day over the last 6 months",
+      "caption": "Each square is a day; darker means more contributions.",
+      "note": "real data, refreshed hourly ↗"
+    },
+    "profile": {
+      "note": "↑ digging into this now",
+      "photoAlt": "Portrait of Nguyen Dinh Bang",
+      "photoCaption": "Nguyen Dinh Bang, Da Nang.",
+      "now": "Present"
+    },
+    "projects": {
+      "ucAccent": "AI matching",
+      "ucNote": "I run the whole ATS platform ↓",
+      "capstoneNote": "← capstone project",
+      "figureCaption": "Figure 2. Illustration of the Smart ATS candidate pipeline, sample data.",
+      "quoteSource": "— AI pipeline built with FastAPI",
+      "role": "Role",
+      "stack": "Stack",
+      "shipped": "Shipped",
+      "mock": {
+        "job": "Backend Engineer (NestJS)",
+        "open": "Open",
+        "sort": "Sorted by AI match",
+        "applied": "Applied",
+        "screening": "Screening",
+        "interview": "Interview",
+        "offer": "Offer",
+        "match": "{score}% match",
+        "referred": "referred",
+        "slot": "Thu, 14:00 · Google Calendar",
+        "warranty": "In referral warranty"
+      }
+    },
+    "stack": {
+      "hint": "Pick a technology to see where I used it.",
+      "used": "used",
+      "none": "Not in the projects on this page."
+    },
+    "contact": {
+      "lead": "Hi Bang, I'm looking for",
+      "for": "for",
+      "iam": "I'm",
+      "productPlaceholder": "our product",
+      "productLabel": "For which product or company",
+      "namePlaceholder": "your name",
+      "nameLabel": "Your name",
+      "intents": {
+        "fulltime": "a full-time fullstack dev",
+        "freelance": "someone for a freelance project",
+        "collab": "someone to build a product idea with"
+      },
+      "subjectFor": "About {product}",
+      "open": "Open in your email app",
+      "note": "or just write, no form needed"
+    },
+    "footer": {
+      "copyright": "© {year} Nguyen Dinh Bang · Da Nang",
+      "colophon": "Set in Newsreader, Be Vietnam Pro, IBM Plex Mono and Patrick Hand"
+    }
   }
 }

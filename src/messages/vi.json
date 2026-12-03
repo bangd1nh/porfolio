@@ -518,5 +518,80 @@
       "rateLimited": "Bạn hỏi hơi nhanh rồi. Đợi khoảng một phút rồi thử lại nhé.",
       "challenge": "Chưa xác minh được trình duyệt của bạn. Tải lại trang rồi thử lại nhé."
     }
+  },
+  "editorial": {
+    "masthead": {
+      "tagline": "Sổ tay kỹ thuật · Đà Nẵng, GMT+7",
+      "home": "Về đầu trang",
+      "language": "Ngôn ngữ"
+    },
+    "cover": {
+      "kicker": "§ 00 — Fullstack Developer",
+      "note": "↑ việc tôi làm mỗi ngày ở UC Talent Labs",
+      "cv": "Xem CV",
+      "toc": "Trong số này"
+    },
+    "figure": {
+      "label": "Hình 1",
+      "contributions": "đóng góp trên GitHub trong 6 tháng gần nhất",
+      "chartLabel": "{count} đóng góp trên GitHub theo ngày, 6 tháng gần nhất",
+      "caption": "Mỗi ô là một ngày; màu càng đậm, càng nhiều đóng góp.",
+      "note": "dữ liệu thật, tự cập nhật mỗi giờ ↗"
+    },
+    "profile": {
+      "note": "↑ đang đào sâu phần này",
+      "photoAlt": "Ảnh chân dung Nguyễn Đình Bảng",
+      "photoCaption": "Nguyễn Đình Bảng, Đà Nẵng.",
+      "now": "nay"
+    },
+    "projects": {
+      "ucAccent": "matching AI",
+      "ucNote": "PIC cả nền tảng ATS ↓",
+      "capstoneNote": "← đồ án tốt nghiệp",
+      "figureCaption": "Hình 2. Minh hoạ giao diện pipeline ứng viên trên Smart ATS, dữ liệu mẫu.",
+      "quoteSource": "— Pipeline AI viết bằng FastAPI",
+      "role": "Vai trò",
+      "stack": "Stack",
+      "shipped": "Đã ship",
+      "mock": {
+        "job": "Backend Engineer (NestJS)",
+        "open": "Đang tuyển",
+        "sort": "Sắp xếp theo độ phù hợp AI",
+        "applied": "Ứng tuyển",
+        "screening": "Sàng lọc",
+        "interview": "Phỏng vấn",
+        "offer": "Offer",
+        "match": "Phù hợp {score}%",
+        "referred": "được giới thiệu",
+        "slot": "Thứ 5, 14:00 · Google Calendar",
+        "warranty": "Đang trong thời gian bảo hành"
+      }
+    },
+    "stack": {
+      "hint": "Chọn một công nghệ để xem tôi đã dùng nó ở đâu.",
+      "used": "đã dùng",
+      "none": "Không có trong các dự án ở trang này."
+    },
+    "contact": {
+      "lead": "Chào Bảng, tôi đang tìm",
+      "for": "cho",
+      "iam": "Tôi là",
+      "productPlaceholder": "sản phẩm của chúng tôi",
+      "productLabel": "Cho sản phẩm hoặc công ty nào",
+      "namePlaceholder": "tên bạn",
+      "nameLabel": "Tên của bạn",
+      "intents": {
+        "fulltime": "một fullstack dev full-time",
+        "freelance": "người làm dự án freelance",
+        "collab": "người cùng xây ý tưởng sản phẩm"
+      },
+      "subjectFor": "Trao đổi về {product}",
+      "open": "Mở trong ứng dụng email",
+      "note": "hoặc viết thẳng, không cần điền gì cả"
+    },
+    "footer": {
+      "copyright": "© {year} Nguyễn Đình Bảng · Đà Nẵng",
+      "colophon": "Dàn trang bằng Newsreader, Be Vietnam Pro, IBM Plex Mono và Patrick Hand"
+    }
   }
 }

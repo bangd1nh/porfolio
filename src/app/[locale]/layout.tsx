@@ -1,9 +1,13 @@
 import type { Metadata } from "next"
 import {
+  Be_Vietnam_Pro,
   Caveat,
   Geist_Mono,
+  IBM_Plex_Mono,
   Lexend,
+  Newsreader,
   Noto_Sans,
+  Patrick_Hand,
 } from "next/font/google"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
@@ -48,6 +52,32 @@ const caveatHandwriting = Caveat({
   variable: "--font-caveat",
   subsets: ["latin", "latin-ext"],
   weight: "variable",
+})
+
+// Editorial homepage faces — all four ship Vietnamese glyphs.
+const newsreader = Newsreader({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-newsreader",
+  weight: "variable",
+  axes: ["opsz"],
+})
+
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-be-vietnam",
+  weight: ["400", "500", "600"],
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-plex-mono",
+  weight: ["400", "500"],
+})
+
+const patrickHand = Patrick_Hand({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-patrick-hand",
+  weight: "400",
 })
 
 type LayoutProps = {
@@ -144,7 +174,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         "font-sans",
         notoSans.variable,
         lexendHeading.variable,
-        caveatHandwriting.variable
+        caveatHandwriting.variable,
+        newsreader.variable,
+        beVietnamPro.variable,
+        plexMono.variable,
+        patrickHand.variable
       )}
     >
       <head>
