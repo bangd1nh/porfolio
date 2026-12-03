@@ -956,6 +956,93 @@ html[data-portfolio-boot="reduced"] .portfolio-loader {
   }
 }
 
+/* Temporary selection bounds and tools for the hero entrance. */
+.hero-swarm-pointers {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hero-swarm-pointers [data-swarm-task="code"] {
+  --swarm-color: oklch(0.72 0.17 75);
+  --swarm-label-ink: oklch(0.14 0 0);
+}
+
+.hero-swarm-pointers [data-swarm-task="name"] {
+  --swarm-color: oklch(0.58 0.15 236);
+}
+
+.hero-swarm-pointers [data-swarm-task="card"] {
+  --swarm-color: oklch(0.57 0.23 301);
+}
+
+.hero-swarm-pointer,
+.hero-swarm-selection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  color: var(--swarm-color);
+}
+
+.hero-swarm-pointer {
+  z-index: 1;
+  transform-origin: top left;
+}
+
+.hero-swarm-pointer svg {
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 25%));
+}
+
+.hero-swarm-arrow {
+  transform: translate(-4px, -4px);
+  fill: currentColor;
+  stroke: white;
+}
+
+.hero-swarm-tool {
+  display: none;
+  transform: translate(-50%, -50%);
+}
+
+.hero-swarm-pointer:is([data-swarm-tool="type"], [data-swarm-tool="draw"]) .hero-swarm-tool {
+  display: block;
+}
+
+.hero-swarm-pointer:is([data-swarm-tool="type"], [data-swarm-tool="draw"]) .hero-swarm-arrow {
+  display: none;
+}
+
+.hero-swarm-selection {
+  border: 1px solid currentColor;
+  background: color-mix(in oklch, currentColor 6%, transparent);
+}
+
+.hero-swarm-selection::before {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  background: var(--background);
+}
+
+.hero-swarm-selection[data-size]::after {
+  content: attr(data-size);
+  position: absolute;
+  right: -1px;
+  top: calc(100% + 5px);
+  padding: 2px 5px;
+  background: var(--swarm-color);
+  color: var(--swarm-label-ink, white);
+  font: 600 10px/1.3 var(--font-mono), monospace;
+  white-space: nowrap;
+}
+
 /* Hero — code window syntax */
 .hero-code .code-line {
   display: block;

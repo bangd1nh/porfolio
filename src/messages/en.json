@@ -500,5 +500,25 @@
     "copied": "Copied!",
     "viewResume": "View & download",
     "timeZone": "Time zone"
+  },
+  "chat": {
+    "open": "Ask about Bang",
+    "close": "Close chat",
+    "title": "Ask about Bang",
+    "subtitle": "AI assistant · answers from this portfolio",
+    "greeting": "Hi! Ask me anything about Bang's experience, projects or skills.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "suggestions": {
+      "uctalent": "What did Bang build at UCTalent?",
+      "stack": "Which tech stack does Bang work with?",
+      "contact": "How can I contact Bang?"
+    },
+    "errors": {
+      "unavailable": "The assistant is unavailable right now. Please try again later.",
+      "refused": "I can't help with that one. Ask me about Bang's work instead.",
+      "rateLimited": "Too many questions in a short time. Please wait a minute."
+    }
   }
 }

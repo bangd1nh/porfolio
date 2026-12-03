@@ -10,8 +10,8 @@ import {
 } from "@/components/molecules/github-proof"
 import { ScrambleText } from "@/components/atoms/scramble-text"
 import { SplitWords } from "@/components/atoms/split-words"
-import { HeroReveal } from "@/components/molecules/hero-reveal"
 import { HeroStage } from "@/components/molecules/hero-stage"
+import { HeroSwarm } from "@/components/molecules/hero-swarm"
 import { TransitionLink } from "@/components/molecules/transition-link"
 import { Button } from "@/components/ui/button"
 import { resumeLinks } from "@/data/resume"
@@ -30,7 +30,7 @@ export async function HeroSection() {
       data-screen
       className={`page-section box-border scroll-mt-0 lg:grid-rows-[minmax(0,1fr)] ${VIEWPORT_SECTION}`}
     >
-      <HeroReveal className="col-span-10 grid h-full min-h-0 grid-cols-10 grid-rows-[minmax(0,1fr)_auto] gap-x-[var(--page-col-gap)] gap-y-3 px-0 pt-6 pb-4 sm:gap-y-4 sm:pt-8 sm:pb-5 lg:gap-y-4 lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+0.5rem)] lg:pb-5">
+      <HeroSwarm className="col-span-10 grid h-full min-h-0 grid-cols-10 grid-rows-[minmax(0,1fr)_auto] gap-x-[var(--page-col-gap)] gap-y-3 px-0 pt-6 pb-4 sm:gap-y-4 sm:pt-8 sm:pb-5 lg:gap-y-4 lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+0.5rem)] lg:pb-5">
         <div className="col-span-10 grid min-h-0 grid-cols-10 content-center gap-x-[var(--page-col-gap)] gap-y-6">
           <div className="col-span-10 grid content-center gap-y-8 short:gap-y-5 lg:col-span-6 lg:pr-4 xl:col-span-7 xl:pr-10">
             <div className="grid gap-4 short:gap-3 sm:gap-5">
@@ -44,7 +44,7 @@ export async function HeroSection() {
                 <span className="h-px w-10 bg-border" aria-hidden />
                 <ScrambleText
                   text={t("name")}
-                  className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase"
+                  className="inline-block font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase"
                 />
               </div>
 
@@ -132,10 +132,7 @@ export async function HeroSection() {
             </div>
           </div>
 
-          <div
-            data-hero-reveal
-            className="relative z-10 col-span-10 lg:col-span-4 lg:self-center xl:col-span-3 short:[&_aside]:min-h-0 short:[&_aside]:gap-4"
-          >
+          <div className="relative z-10 col-span-10 lg:col-span-4 lg:self-center xl:col-span-3 short:[&_aside]:min-h-0 short:[&_aside]:gap-4">
             <HeroStage
               role={t("role")}
               location={t("location")}
@@ -152,9 +149,10 @@ export async function HeroSection() {
 
         <section
           aria-labelledby="currently-title"
+          data-hero-reveal
           className="col-span-10 grid grid-cols-10 gap-x-[var(--page-col-gap)] gap-y-4 border-t border-border pt-5 short:pt-4 sm:gap-y-5 sm:pt-6"
         >
-          <header data-hero-reveal className="col-span-10 short:hidden lg:col-span-2">
+          <header className="col-span-10 short:hidden lg:col-span-2">
             <p id="currently-title" className="system-label text-foreground">
               02 / {t("currently.label")}
             </p>
@@ -164,10 +162,7 @@ export async function HeroSection() {
           </header>
 
           <div className="col-span-10 grid overflow-hidden border-3 border-border-brutal bg-card shadow-brutal lg:col-span-8 short:col-span-10 lg:grid-cols-[minmax(18rem,1.25fr)_minmax(0,2fr)]">
-            <div
-              data-hero-reveal
-              className="relative grid content-center gap-3 border-b border-border p-4 sm:p-5 short:py-3 lg:border-r lg:border-b-0"
-            >
+            <div className="relative grid content-center gap-3 border-b border-border p-4 sm:p-5 short:py-3 lg:border-r lg:border-b-0">
               <span
                 className="absolute inset-y-0 left-0 w-1 bg-primary"
                 aria-hidden
@@ -184,16 +179,13 @@ export async function HeroSection() {
             </div>
 
             <div className="grid sm:grid-cols-2 xl:grid-cols-4">
-              <div data-hero-reveal className="grid content-start gap-2 p-4 sm:p-5 short:py-3">
+              <div className="grid content-start gap-2 p-4 sm:p-5 short:py-3">
                 <p className="system-label">
                   02 / {t("currently.stackLabel")}
                 </p>
                 <p className="currently-value">{t("currently.stackValue")}</p>
               </div>
-              <div
-                data-hero-reveal
-                className="border-t border-border sm:border-t-0 sm:border-l"
-              >
+              <div className="border-t border-border sm:border-t-0 sm:border-l">
                 <Suspense
                   fallback={
                     <CurrentGithubPreviewSkeleton
@@ -205,19 +197,13 @@ export async function HeroSection() {
                   <CurrentGithubPreview />
                 </Suspense>
               </div>
-              <div
-                data-hero-reveal
-                className="grid content-start gap-2 border-t border-border p-4 sm:p-5 short:py-3 xl:border-t-0 xl:border-l"
-              >
+              <div className="grid content-start gap-2 border-t border-border p-4 sm:p-5 short:py-3 xl:border-t-0 xl:border-l">
                 <p className="system-label">
                   04 / {t("currently.aiLabel")}
                 </p>
                 <p className="currently-value">{currentFocus.join(" · ")}</p>
               </div>
-              <div
-                data-hero-reveal
-                className="grid content-start gap-2 border-t border-border p-4 sm:border-l sm:p-5 short:py-3 xl:border-t-0"
-              >
+              <div className="grid content-start gap-2 border-t border-border p-4 sm:border-l sm:p-5 short:py-3 xl:border-t-0">
                 <p className="system-label">
                   05 / {t("currently.basedLabel")}
                 </p>
@@ -226,7 +212,7 @@ export async function HeroSection() {
             </div>
           </div>
         </section>
-      </HeroReveal>
+      </HeroSwarm>
     </section>
   )
 }
