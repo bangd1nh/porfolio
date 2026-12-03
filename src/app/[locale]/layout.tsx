@@ -4,11 +4,11 @@ import {
   Caveat,
   Geist_Mono,
   IBM_Plex_Mono,
-  Lexend,
   Newsreader,
   Noto_Sans,
   Patrick_Hand,
 } from "next/font/google"
+import localFont from "next/font/local"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -32,10 +32,13 @@ import { getSiteUrl } from "@/lib/site-url"
 import { cn } from "@/lib/utils"
 import "../globals.css"
 
-const lexendHeading = Lexend({
-  subsets: ["latin", "vietnamese"],
+// Self-hosted: building it through next/font/google failed on Vercel.
+const lexendHeading = localFont({
+  src: "../../fonts/Lexend-Variable.ttf",
   variable: "--font-heading",
-  weight: ["600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
+  preload: false,
 })
 
 const notoSans = Noto_Sans({
