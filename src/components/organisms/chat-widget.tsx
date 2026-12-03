@@ -44,13 +44,6 @@ async function readStream(
   }
 }
 
-const OPEN_EVENT = "portfolio:open-chat"
-
-/** Opens the chat panel from anywhere on the page (e.g. a nav button). */
-export function openChat() {
-  window.dispatchEvent(new Event(OPEN_EVENT))
-}
-
 /** Floating "ask about Bang" assistant backed by the portfolio-chat service. */
 export function ChatWidget() {
   if (!CHAT_API_URL) return null
@@ -73,12 +66,6 @@ function ChatPanel() {
     active: open,
     language: useLocale(),
   })
-
-  useEffect(() => {
-    const onOpen = () => setOpen(true)
-    window.addEventListener(OPEN_EVENT, onOpen)
-    return () => window.removeEventListener(OPEN_EVENT, onOpen)
-  }, [])
 
   useEffect(() => {
     if (!open) return

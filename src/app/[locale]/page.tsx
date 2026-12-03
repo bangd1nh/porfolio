@@ -3,13 +3,18 @@ import { hasLocale } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
+import { CustomCursor } from "@/components/atoms/custom-cursor"
+import { DotField } from "@/components/atoms/dot-field"
 import { JsonLd } from "@/components/atoms/json-ld"
-import { Contact } from "@/components/home/contact"
-import { Hero } from "@/components/home/hero"
-import { Profile } from "@/components/home/profile"
-import { Projects } from "@/components/home/projects"
-import { Signal } from "@/components/home/signal"
-import { Stack } from "@/components/home/stack"
+import { PageGrid } from "@/components/atoms/page-grid"
+import { ContactCtaSection } from "@/components/organisms/contact-cta-section"
+import { FeaturedStackSection } from "@/components/organisms/featured-stack-section"
+import { HeroSection } from "@/components/organisms/hero-section"
+import { ProfileDetailSection } from "@/components/organisms/profile-detail-section"
+import { ProjectsSection } from "@/components/organisms/projects-section"
+import { SectionRail } from "@/components/organisms/section-rail"
+import { SiteDock } from "@/components/organisms/site-dock"
+import { PageMotion } from "@/components/providers/page-motion"
 import { routing, type Locale } from "@/i18n/routing"
 import { buildPageMetadata, getHomeJsonLd } from "@/lib/seo"
 
@@ -50,16 +55,22 @@ export default async function HomePage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: "metadata" })
 
   return (
-    <div className="home min-h-full text-[17px] leading-[1.55]">
+    <div className="relative min-h-full">
       <JsonLd data={getHomeJsonLd(locale, t("ogSiteName"))} />
-      <main>
-        <Hero />
-        <Profile />
-        <Projects />
-        <Signal />
-        <Stack />
-        <Contact />
-      </main>
+      <DotField />
+      <SiteDock />
+      <SectionRail />
+      <CustomCursor />
+      <PageMotion />
+      <PageGrid className="relative z-10">
+        <main data-snap className="contents">
+          <HeroSection />
+          <ProfileDetailSection />
+          <ProjectsSection />
+          <FeaturedStackSection />
+          <ContactCtaSection />
+        </main>
+      </PageGrid>
     </div>
   )
 }

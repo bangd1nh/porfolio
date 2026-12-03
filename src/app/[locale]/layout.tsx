@@ -1,10 +1,7 @@
 import type { Metadata } from "next"
 import {
-  Archivo,
   Caveat,
   Geist_Mono,
-  IBM_Plex_Mono,
-  Inter_Tight,
   Noto_Sans,
 } from "next/font/google"
 import localFont from "next/font/local"
@@ -37,7 +34,6 @@ const lexendHeading = localFont({
   variable: "--font-heading",
   weight: "100 900",
   display: "swap",
-  preload: false,
 })
 
 const notoSans = Noto_Sans({
@@ -54,26 +50,6 @@ const caveatHandwriting = Caveat({
   variable: "--font-caveat",
   subsets: ["latin", "latin-ext"],
   weight: "variable",
-})
-
-// Homepage faces — all ship Vietnamese glyphs.
-const interTight = Inter_Tight({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-inter-tight",
-  weight: ["400", "500", "600"],
-})
-
-const archivo = Archivo({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-archivo",
-  weight: "variable",
-  axes: ["wdth"],
-})
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-plex-mono",
-  weight: ["400", "500"],
 })
 
 type LayoutProps = {
@@ -170,10 +146,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         "font-sans",
         notoSans.variable,
         lexendHeading.variable,
-        caveatHandwriting.variable,
-        interTight.variable,
-        archivo.variable,
-        plexMono.variable
+        caveatHandwriting.variable
       )}
     >
       <head>
