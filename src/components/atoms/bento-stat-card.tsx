@@ -37,7 +37,7 @@ export function BentoStatCard({
         <div className="flex min-w-0 items-center gap-2">
           {Icon ? <Icon className="size-4 shrink-0 opacity-80" aria-hidden /> : null}
           {title ? (
-            <h3 className="truncate text-xs font-semibold tracking-wide uppercase opacity-80">
+            <h3 className="truncate text-xs font-semibold opacity-80">
               {title}
             </h3>
           ) : null}

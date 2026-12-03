@@ -162,7 +162,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 />
                 {t("backToWork")}
               </Button>
-              <p className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+              <p className="font-mono text-[11px] text-muted-foreground">
                 {t("caseStudyLabel")}
                 <span className="mx-2 text-primary" aria-hidden>
                   /
@@ -175,9 +175,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <div className="col-span-10 grid min-w-0 content-center gap-6 lg:col-span-6 lg:pr-6 short:gap-4">
                 <p
                   data-hero-reveal
-                  className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
+                  className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground"
                 >
-                  <span className="pulse-dot size-2 bg-primary" aria-hidden />
+                  <span className="size-2 bg-primary" aria-hidden />
                   {descriptor}
                   {project.id === FEATURED_PROJECT_ID ? (
                     <span className="bg-primary px-1.5 py-0.5 text-[9px] font-bold text-primary-foreground">
@@ -205,7 +205,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </p>
                 <div data-hero-reveal className="flex flex-wrap gap-2 sm:gap-3">
                   {detail.liveLinks.map((link, linkIndex) => (
-                    <span key={link.url} data-magnetic="0.25" className="inline-flex">
+                    <span key={link.url} className="inline-flex">
                       <Button
                         variant={linkIndex === 0 ? "default" : "outline"}
                         className="min-h-11 rounded-none px-5"
@@ -218,7 +218,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     </span>
                   ))}
                   {detail.githubLinks.map((link) => (
-                    <span key={link.url} data-magnetic="0.25" className="inline-flex">
+                    <span key={link.url} className="inline-flex">
                       <Button
                         variant="outline"
                         className="min-h-11 rounded-none px-5"
@@ -235,7 +235,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               <div data-hero-reveal className="col-span-10 grid min-h-0 lg:col-span-4">
                 <article
-                  data-spotlight
                   className="grid min-h-[20rem] grid-rows-[auto_minmax(0,1fr)_auto] border-3 border-border-brutal bg-card shadow-brutal lg:h-full lg:max-h-[34rem] lg:min-h-[18rem]"
                 >
                   <header className="flex items-center gap-3 border-b-2 border-border-brutal px-4 py-2.5">
@@ -276,7 +275,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     {proof.map((item) => (
                       <li
                         key={item}
-                        className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide uppercase"
+                        className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold"
                       >
                         {item}
                       </li>
@@ -333,7 +332,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {detail.bullets.map((bullet, bulletIndex) => (
                     <li
                       key={bullet}
-                      data-spotlight
                       className="case-card grid content-start gap-4 border-3 border-border-brutal bg-card p-5 shadow-brutal-sm sm:[&:last-child:nth-child(odd)]:col-span-2"
                     >
                       <span className="font-heading text-4xl leading-none font-bold tracking-tighter text-primary">
@@ -352,7 +350,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     className="font-heading text-2xl leading-snug font-semibold tracking-tight sm:text-3xl"
                   >
                     {shipped.lead}
-                    <span className="ml-3 align-middle font-mono text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                    <span className="ml-3 align-middle font-mono text-xs font-semibold text-muted-foreground">
                       {pad(shipped.items.length)} {t("deliverables")}
                     </span>
                   </p>
@@ -442,7 +440,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               data-cursor-tone="dark"
               className="case-next group/next relative col-span-10 grid gap-6 py-14 sm:py-20"
             >
-              <span className="relative z-1 flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase transition-colors group-hover/next:text-primary-foreground">
+              <span className="relative z-1 flex items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground transition-colors group-hover/next:text-primary-foreground">
                 <span>
                   {t("nextProject")}
                   <span className="mx-2" aria-hidden>

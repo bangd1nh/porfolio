@@ -36,7 +36,6 @@
     "headline": "I build production-grade web systems & AI-powered products.",
     "headlineAccent": "AI-powered",
     "positioning": "Fullstack developer shipping production web apps, AI-powered search, and real-time systems.",
-    "specialization": "Full-stack Engineer",
     "technologies": "Next.js · NestJS · Agentic AI",
     "availability": "Open to full-time · remote · freelance",
     "location": "Da Nang, Vietnam",
@@ -95,12 +94,10 @@
       "repos": "Repos",
       "organizations": "Organizations",
       "shippingSince": "Shipping since",
-      "contrib": "Contrib",
+      "contrib": "contributions",
       "experienceLabel": "years building web apps"
     },
-    "scrollCue": "Scroll",
-    "badgeCircle": "OPEN TO NEW WORK • LET'S TALK • ",
-    "badgeLabel": "Jump to contact"
+    "scrollCue": "Scroll"
   },
   "profile": {
     "badge": "Profile",
@@ -492,13 +489,33 @@
       "collab": "I'd love to collaborate with you on a product idea."
     },
     "bodyCaps": "Areas: {list}.",
-    "bodyClose": "Let me know when you're free to chat!",
+    "bodyClose": "Let me know when you're free to chat.",
     "signoff": "Best,",
     "signName": "[Your name]",
     "send": "Send email",
     "copyEmail": "Copy email",
-    "copied": "Copied!",
+    "copied": "Copied",
     "viewResume": "View & download",
     "timeZone": "Time zone"
+  },
+  "chat": {
+    "open": "Ask about Bang",
+    "close": "Close chat",
+    "title": "Ask about Bang",
+    "subtitle": "AI assistant · answers from this portfolio",
+    "greeting": "Hi. Ask me about Bang's experience, projects or skills.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "suggestions": {
+      "uctalent": "What did Bang build at UCTalent?",
+      "stack": "Which tech stack does Bang work with?",
+      "contact": "How can I contact Bang?"
+    },
+    "errors": {
+      "unavailable": "The assistant is unavailable right now. Please try again later.",
+      "refused": "I can't help with that one. Ask me about Bang's work instead.",
+      "rateLimited": "Too many questions in a short time. Please wait a minute."
+    }
   }
 }

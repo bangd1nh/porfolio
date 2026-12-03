@@ -67,7 +67,7 @@ export function ProjectDetailsPanel({
       )}
     >
       <header className="grid shrink-0 min-w-0 gap-2">
-        <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+        <p className="font-mono text-[11px] font-semibold text-muted-foreground">
           {period}
         </p>
         <h3 className="font-heading text-xl font-semibold tracking-tight break-words sm:text-2xl">
@@ -80,7 +80,7 @@ export function ProjectDetailsPanel({
 
       <div className="grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-y-auto content-start">
         <section className="grid min-w-0 gap-2">
-        <h4 className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
+        <h4 className="text-[10px] font-semibold text-muted-foreground">
           {keyHighlightsLabel}
         </h4>
         <ul className="grid list-disc gap-2 pl-4 text-sm leading-snug text-foreground marker:text-primary">
@@ -94,13 +94,13 @@ export function ProjectDetailsPanel({
 
       {caseStudies.length > 0 ? (
         <section className="grid min-w-0 gap-2">
-          <h4 className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
+          <h4 className="text-[10px] font-semibold text-muted-foreground">
             {caseStudySectionLabel}
           </h4>
           <ul className="grid gap-3">
             {caseStudies.map(({ label, text }) => (
               <li key={label} className="grid gap-1 border-l-2 border-primary pl-3">
-                <p className="text-[11px] font-semibold tracking-wide text-foreground uppercase">
+                <p className="text-[11px] font-semibold text-foreground">
                   {label}
                 </p>
                 <p className="text-sm leading-snug text-muted-foreground">
@@ -117,7 +117,7 @@ export function ProjectDetailsPanel({
           {proofChips.map((proof) => (
             <li
               key={proof}
-              className="inline-flex h-6 shrink-0 items-center whitespace-nowrap border border-primary bg-background px-2 font-mono text-[9px] font-semibold leading-none text-foreground uppercase dark:border-primary dark:bg-background"
+              className="inline-flex h-6 shrink-0 items-center whitespace-nowrap border border-primary bg-background px-2 font-mono text-[10px] font-semibold leading-none text-foreground dark:border-primary dark:bg-background"
             >
               {proof}
             </li>
@@ -126,7 +126,7 @@ export function ProjectDetailsPanel({
       ) : null}
 
       <section className="grid min-w-0 gap-2">
-        <h4 className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
+        <h4 className="text-[10px] font-semibold text-muted-foreground">
           {stackLabel}
         </h4>
         <ul className="flex min-w-0 flex-wrap gap-1.5">

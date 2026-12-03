@@ -128,10 +128,10 @@ export function JourneyTabs({ entries, label, currentLabel, className }: Journey
                   <p className="text-sm font-medium text-foreground/80">{entry.subtitle}</p>
                 </div>
               </div>
-              <p className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+              <p className="flex items-center gap-2 font-mono text-[10px] font-semibold text-muted-foreground">
                 {entry.current ? (
                   <span className="inline-flex items-center gap-1.5 border border-primary px-1.5 py-0.5 text-foreground">
-                    <span className="pulse-dot size-1.5 bg-primary" aria-hidden />
+                    <span className="size-1.5 bg-primary" aria-hidden />
                     {currentLabel}
                   </span>
                 ) : null}

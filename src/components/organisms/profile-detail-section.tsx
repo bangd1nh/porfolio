@@ -138,7 +138,7 @@ export async function ProfileDetailSection() {
                 key={stat.label}
                 className={`grid gap-1 py-4 short:py-3 ${index > 0 ? "border-l-2 border-border-brutal pl-4 sm:pl-6" : "pr-4"}`}
               >
-                <dt className="order-2 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+                <dt className="order-2 font-mono text-[10px] text-muted-foreground">
                   {stat.label}
                 </dt>
                 <dd

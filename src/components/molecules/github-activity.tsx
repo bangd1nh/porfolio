@@ -106,12 +106,12 @@ export function GithubActivity({
   // SSR-safe: start inview so above-fold cells animate on first paint.
   const [inView, setInView] = useState(true)
   const labels = monthLabels(weeks, locale)
-  const summaryLabel = `${contributions.toLocaleString()} ${contributionsLabel}`
+  const summaryLabel = `${contributions.toLocaleString(locale)} ${contributionsLabel}`
   const cell = compact
     ? "size-2.5 shrink-0 rounded-none"
     : "size-[11px] shrink-0 rounded-none"
   const cellTrack = compact ? "h-3 w-2.5" : "h-3 w-[11px]"
-  const weekGap = "gap-[3px]"
+  const weekGap = compact ? "gap-0.5" : "gap-[3px]"
 
   const orgBlurb = (org: GithubOrganization) => {
     const key = `github.orgTooltips.${org.login}` as const
@@ -172,7 +172,7 @@ export function GithubActivity({
             compact ? "text-sm" : "text-base"
           )}
         >
-          {contributions.toLocaleString()}
+          {contributions.toLocaleString(locale)}
         </span>{" "}
         {contributionsLabel}
       </p>
@@ -241,17 +241,19 @@ export function GithubActivity({
               </div>
             ))}
           </div>
+        </div>
+      ) : null}
 
-          <div
-            className="flex w-max min-w-full items-center justify-end gap-1 text-[10px] text-muted-foreground"
-            aria-hidden
-          >
-            <span>{lessLabel}</span>
-            {([0, 1, 2, 3, 4] as const).map((level) => (
-              <span key={level} className={cn(cell, LEVEL_CLASS[level])} />
-            ))}
-            <span>{moreLabel}</span>
-          </div>
+      {weeks.length > 0 ? (
+        <div
+          className="flex items-center gap-1 justify-self-end text-[10px] text-muted-foreground"
+          aria-hidden
+        >
+          <span>{lessLabel}</span>
+          {([0, 1, 2, 3, 4] as const).map((level) => (
+            <span key={level} className={cn(cell, LEVEL_CLASS[level])} />
+          ))}
+          <span>{moreLabel}</span>
         </div>
       ) : null}
 
@@ -263,7 +265,7 @@ export function GithubActivity({
 
       {organizations.length > 0 ? (
         <details className="grid gap-2">
-          <summary className="flex min-h-11 cursor-pointer items-center text-[10px] font-semibold tracking-widest text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
+          <summary className="flex min-h-11 cursor-pointer items-center text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
             {organizationsLabel}
           </summary>
           <ul className="flex flex-wrap gap-2">

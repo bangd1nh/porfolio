@@ -124,7 +124,7 @@ export default async function CvPage({ params }: PageProps) {
                       {tExperience(`items.${item.id}.company`)} —{" "}
                       {tExperience(`items.${item.id}.role`)}
                     </h3>
-                    <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                    <p className="text-xs font-semibold text-muted-foreground">
                       {item.period}
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export default async function CvPage({ params }: PageProps) {
                       {tProjects(`items.${project.id}.title`)} —{" "}
                       {tProjects(`items.${project.id}.role`)}
                     </h3>
-                    <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                    <p className="text-xs font-semibold text-muted-foreground">
                       {project.period}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export default async function CvPage({ params }: PageProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 {skills.map((group) => (
                   <div key={group.id} className="grid gap-2">
-                    <h3 className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                    <h3 className="text-xs font-semibold text-muted-foreground">
                       {tProfile(`skills.${group.id}`)}
                     </h3>
                     <ul className="flex flex-wrap gap-1.5">

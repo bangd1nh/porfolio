@@ -110,12 +110,12 @@ export function WorkIndex({ projects, labels }: WorkIndexProps) {
                       {item.title}
                     </span>
                     {item.featured ? (
-                      <span className="inline-flex h-5 items-center bg-primary px-1.5 font-mono text-[9px] font-bold tracking-wider text-primary-foreground uppercase">
+                      <span className="inline-flex h-5 items-center bg-primary px-1.5 font-mono text-[10px] font-bold text-primary-foreground">
                         {labels.featured}
                       </span>
                     ) : null}
                   </span>
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase sm:text-[11px]">
+                  <span className="font-mono text-[10px] text-muted-foreground sm:text-[11px]">
                     {item.descriptor}
                     <span className="mx-2 text-primary" aria-hidden>
                       /
@@ -186,7 +186,6 @@ function WorkStage({
 
   return (
     <article
-      data-spotlight
       className="grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)_auto_auto] border-3 border-border-brutal bg-card shadow-brutal"
     >
       <header className="flex items-center gap-3 border-b-2 border-border-brutal px-4 py-2.5">
@@ -205,7 +204,7 @@ function WorkStage({
           </span>
         </span>
         <span className="flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.12em]">
-          <span className="pulse-dot size-1.5 bg-primary" aria-hidden />
+          <span className="size-1.5 bg-primary" aria-hidden />
           <span className="text-primary">{pad(index + 1)}</span>
           <span className="text-muted-foreground">/ {pad(total)}</span>
         </span>
@@ -252,7 +251,7 @@ function WorkStage({
           )}
           style={{ "--enter-y": "18px" } as React.CSSProperties}
         >
-          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+          <p className="font-mono text-[10px] text-muted-foreground">
             {labels.role}
             <span className="mx-2 text-primary" aria-hidden>
               /
@@ -266,7 +265,7 @@ function WorkStage({
             {project.proof.map((item) => (
               <li
                 key={item}
-                className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-foreground uppercase"
+                className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-foreground"
               >
                 {item}
               </li>

@@ -55,7 +55,7 @@ function TileHeader({
         <h3 className="font-heading text-lg leading-tight font-semibold tracking-tight sm:text-xl">
           {title}
         </h3>
-        <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+        <p className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
           <span className="size-1.5 bg-primary" aria-hidden />
           {status}
         </p>
@@ -104,7 +104,7 @@ function ToolGrid({
             <span className="grid min-w-0">
               <span className="truncate text-sm font-semibold">{item}</span>
               {roles[skillKey(item)] ? (
-                <span className="tool-card-role truncate font-mono text-[8px] tracking-[0.1em] text-muted-foreground uppercase short:hidden">
+                <span className="tool-card-role truncate font-mono text-[10px] text-muted-foreground short:hidden">
                   {roles[skillKey(item)]}
                 </span>
               ) : null}
@@ -144,7 +144,7 @@ function ToolGrid({
               {item}
             </p>
             {roles[skillKey(item)] ? (
-              <p className="tool-card-role truncate font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase">
+              <p className="tool-card-role truncate font-mono text-[10px] text-muted-foreground">
                 {roles[skillKey(item)]}
               </p>
             ) : null}
@@ -169,7 +169,7 @@ function Pipeline({
 }) {
   return (
     <div className="grid min-h-0 gap-3 [align-content:safe_center] short:gap-2">
-      <div className="flex items-center justify-between font-mono text-[9px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+      <div className="flex items-center justify-between font-mono text-[10px] font-semibold text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span className="size-1.5 border border-current" aria-hidden />
           {input}
@@ -203,7 +203,7 @@ function Pipeline({
             <span className="grid gap-0.5">
               <span className="text-xs leading-tight font-semibold sm:text-sm">{item}</span>
               {roles[skillKey(item)] ? (
-                <span className="font-mono text-[8px] tracking-[0.1em] text-muted-foreground uppercase sm:text-[9px] short:hidden">
+                <span className="font-mono text-[10px] text-muted-foreground short:hidden">
                   {roles[skillKey(item)]}
                 </span>
               ) : null}
@@ -235,7 +235,6 @@ export function SkillStackExplorer({
         className="col-span-10 grid min-h-0 grid-cols-10 gap-3 sm:gap-4 lg:grid-rows-2"
       >
         <article
-          data-spotlight
           className="col-span-10 grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4 border-3 border-primary bg-card p-4 shadow-[5px_5px_0_0_var(--foreground)] sm:p-5 lg:col-span-4 lg:row-span-2"
         >
           <TileHeader
@@ -262,7 +261,7 @@ export function SkillStackExplorer({
                     {item}
                   </span>
                   {roles[skillKey(item)] ? (
-                    <span className="tool-card-role truncate font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+                    <span className="tool-card-role truncate font-mono text-[10px] text-muted-foreground">
                       {roles[skillKey(item)]}
                     </span>
                   ) : null}
@@ -277,7 +276,6 @@ export function SkillStackExplorer({
         </article>
 
         <article
-          data-spotlight
           className="col-span-10 grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4 border-3 border-border-brutal bg-card p-4 shadow-brutal-sm sm:p-5 lg:col-span-6 short:gap-3"
         >
           <TileHeader
@@ -294,7 +292,6 @@ export function SkillStackExplorer({
         </article>
 
         <article
-          data-spotlight
           className="col-span-10 grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4 border-3 border-border-brutal bg-card p-4 shadow-brutal-sm sm:p-5 lg:col-span-3 short:gap-2"
         >
           <TileHeader
@@ -310,7 +307,7 @@ export function SkillStackExplorer({
               input={labels.pipelineIn}
               output={labels.pipelineOut}
             />
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-border pt-3 font-mono short:hidden text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-border pt-3 font-mono short:hidden text-[10px] text-muted-foreground">
               {labels.usedIn}
               <span className="text-primary" aria-hidden>
                 →
@@ -330,7 +327,6 @@ export function SkillStackExplorer({
         </article>
 
         <article
-          data-spotlight
           className="col-span-10 grid min-h-0 grid-rows-[auto_minmax(0,1fr)] gap-4 border-3 border-border-brutal bg-card p-4 shadow-brutal-sm sm:p-5 lg:col-span-3 short:gap-3"
         >
           <TileHeader
