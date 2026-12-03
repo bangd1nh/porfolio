@@ -31,8 +31,8 @@ export async function HeroSection() {
       className={`page-section box-border scroll-mt-0 lg:grid-rows-[minmax(0,1fr)] ${VIEWPORT_SECTION}`}
     >
       <HeroSwarm className="col-span-10 grid h-full min-h-0 grid-cols-10 grid-rows-[minmax(0,1fr)_auto] gap-x-[var(--page-col-gap)] gap-y-3 px-0 pt-6 pb-4 sm:gap-y-4 sm:pt-8 sm:pb-5 lg:gap-y-4 lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+0.5rem)] lg:pb-5">
-        <div className="col-span-10 grid min-h-0 grid-cols-10 content-center gap-x-[var(--page-col-gap)] gap-y-6">
-          <div className="col-span-10 grid content-center gap-y-8 short:gap-y-5 lg:col-span-6 lg:pr-4 xl:col-span-7 xl:pr-10">
+        <div className="col-span-10 grid min-h-0 grid-cols-10 content-center-safe gap-x-[var(--page-col-gap)] gap-y-6">
+          <div className="col-span-10 grid content-center-safe gap-y-8 short:gap-y-5 lg:col-span-6 lg:pr-4 xl:col-span-7 xl:pr-10">
             <div className="grid gap-4 short:gap-3 sm:gap-5">
               <div
                 data-hero-reveal
@@ -44,7 +44,7 @@ export async function HeroSection() {
                 <span className="h-px w-10 bg-border" aria-hidden />
                 <ScrambleText
                   text={t("name")}
-                  className="inline-block font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase"
+                  className="inline-block font-mono text-xs text-muted-foreground"
                 />
               </div>
 
@@ -70,21 +70,10 @@ export async function HeroSection() {
                 {t("positioning")}
               </p>
 
-              <div
-                data-hero-reveal
-                className="grid gap-2 border-l-2 border-primary pl-4 short:hidden sm:pl-5"
-              >
-                <p className="text-base font-semibold text-foreground sm:text-lg">
-                  {t("specialization")}
-                </p>
-                <p className="font-mono text-xs leading-relaxed tracking-wide text-muted-foreground sm:text-sm">
-                  {t("technologies")}
-                </p>
-              </div>
             </div>
 
             <div data-hero-reveal className="flex flex-wrap gap-2 sm:gap-3">
-              <span data-magnetic="0.25" className="inline-flex">
+              <span className="inline-flex">
                 <Button
                   className="group min-h-11 rounded-none px-5"
                   nativeButton={false}
@@ -97,7 +86,7 @@ export async function HeroSection() {
                   />
                 </Button>
               </span>
-              <span data-magnetic="0.25" className="inline-flex">
+              <span className="inline-flex">
                 <Button
                   variant="outline"
                   className="group min-h-11 rounded-none px-5"
@@ -115,10 +104,10 @@ export async function HeroSection() {
 
             <div
               data-hero-reveal
-              className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.08em] uppercase sm:text-xs"
+              className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs"
             >
               <span className="flex items-center gap-2 text-foreground">
-                <span className="pulse-dot size-2 bg-primary" aria-hidden />
+                <span className="size-2 bg-primary" aria-hidden />
                 {t("availability")}
               </span>
               <span className="text-muted-foreground">{t("location")}</span>
@@ -137,8 +126,6 @@ export async function HeroSection() {
               role={t("role")}
               location={t("location")}
               stack={["Next.js", "NestJS", "AI"]}
-              badgeText={t("badgeCircle")}
-              badgeLabel={t("badgeLabel")}
             >
               <Suspense fallback={<GithubProofSkeleton label={t("github.loading")} />}>
                 <GithubProof />

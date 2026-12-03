@@ -58,11 +58,11 @@ export function ProjectRevealCard({
         aria-controls={bodyId}
         onClick={() => setOpenLabel((open) => (open === label ? null : label))}
       >
-        <span className="min-w-0 font-mono text-[10px] font-semibold tracking-[0.12em] text-foreground uppercase">
+        <span className="min-w-0 font-mono text-[10px] font-semibold text-foreground">
           {label}
         </span>
         {badge ? (
-          <span className="shrink-0 border border-primary/60 bg-primary/10 dark:border-primary dark:bg-background px-1.5 py-0.5 font-mono text-[9px] font-semibold text-foreground uppercase">
+          <span className="shrink-0 border border-primary/60 bg-primary/10 dark:border-primary dark:bg-background px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
             {badge}
           </span>
         ) : null}
@@ -85,7 +85,7 @@ export function ProjectRevealCard({
         <div className={cn("min-h-0", !clickOpen && "overflow-hidden")}>
           <div className="p-3 pt-0">{body}</div>
           {expandHint && clickOpen ? (
-            <p className="border-t border-border px-3 pb-3 font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase">
+            <p className="border-t border-border px-3 pb-3 font-mono text-[10px] text-muted-foreground">
               {expandHint}
             </p>
           ) : null}

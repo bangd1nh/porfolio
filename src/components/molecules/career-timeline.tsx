@@ -57,7 +57,7 @@ export function CareerTimeline({
                   <h4 className="font-heading text-lg font-semibold tracking-tight">
                     {entry.title}
                   </h4>
-                  <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     {entry.period}
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export function CareerTimeline({
 
                   {additionalBullets.length > 0 ? (
                     <details className="group/details grid gap-2">
-                      <summary className="inline-flex min-h-11 w-fit cursor-pointer items-center font-mono text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
+                      <summary className="inline-flex min-h-11 w-fit cursor-pointer items-center font-mono text-[11px] font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
                         <span className="group-open/details:hidden">
                           + {viewDetailsLabel}
                         </span>

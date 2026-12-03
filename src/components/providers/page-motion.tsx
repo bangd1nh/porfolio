@@ -21,17 +21,13 @@ const TOGGLE = "play none none reverse"
  * - data-count="4"       → number counts up (keeps zero padding)
  * - data-reveal="draw"   → horizontal rule draws from the left
  * - data-reveal-group    → direct children stagger (data-reveal-group="clip" wipes)
- * - data-parallax="0.2"  → decorative drift while its section scrolls
  * - data-screen          → section softly recedes as the next screen arrives (lg+)
- * - data-spotlight       → pointer position exposed as --mx / --my
- * - data-magnetic        → element leans toward the pointer
  *
  * Every <section> also gets data-offscreen while out of view, which pauses its
  * infinite CSS loops (see globals.css).
  *
  * On the "lite" motion tier (software rendering) reveals animate whole blocks
- * instead of per-word/clip-path layers, and scroll scrubbing, parallax,
- * spotlight and magnetic effects are skipped.
+ * instead of per-word/clip-path layers, and scroll scrubbing is skipped.
  */
 export function PageMotion() {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
@@ -175,25 +171,6 @@ export function PageMotion() {
         return
       }
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const depth = Number(el.dataset.parallax) || 0.2
-        const section = el.closest("section") ?? el
-        gsap.fromTo(
-          el,
-          { yPercent: -depth * 100 },
-          {
-            yPercent: depth * 100,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        )
-      })
-
       const mm = gsap.matchMedia()
       mm.add("(min-width: 1024px)", () => {
         gsap.utils.toArray<HTMLElement>("[data-screen]").forEach((section) => {
@@ -215,69 +192,6 @@ export function PageMotion() {
       })
 
       document.fonts?.ready.then(() => ScrollTrigger.refresh())
-    },
-    { dependencies: [reducedMotion, locale, lite], revertOnUpdate: true }
-  )
-
-  useGSAP(
-    () => {
-      const finePointer = window.matchMedia("(pointer: fine)").matches
-      if (reducedMotion || !finePointer || lite) return
-
-      let spotlight: HTMLElement | null = null
-      let pending: PointerEvent | null = null
-      let frame = 0
-      // Layout reads + style writes at most once per frame, not per event.
-      const flush = () => {
-        frame = 0
-        const event = pending
-        pending = null
-        if (!event) return
-        const target = (event.target as Element | null)?.closest<HTMLElement>(
-          "[data-spotlight]"
-        )
-        if (spotlight && spotlight !== target) spotlight.dataset.spotlightActive = ""
-        spotlight = target ?? null
-        if (!spotlight) return
-        const rect = spotlight.getBoundingClientRect()
-        spotlight.style.setProperty("--mx", `${event.clientX - rect.left}px`)
-        spotlight.style.setProperty("--my", `${event.clientY - rect.top}px`)
-        spotlight.dataset.spotlightActive = "true"
-      }
-      const onMove = (event: PointerEvent) => {
-        pending = event
-        if (!frame) frame = window.requestAnimationFrame(flush)
-      }
-      window.addEventListener("pointermove", onMove, { passive: true })
-
-      const cleanups = gsap.utils
-        .toArray<HTMLElement>("[data-magnetic]")
-        .map((el) => {
-          const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3" })
-          const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3" })
-          const strength = Number(el.dataset.magnetic) || 0.3
-          const move = (event: PointerEvent) => {
-            const rect = el.getBoundingClientRect()
-            xTo((event.clientX - rect.left - rect.width / 2) * strength)
-            yTo((event.clientY - rect.top - rect.height / 2) * strength)
-          }
-          const leave = () => {
-            xTo(0)
-            yTo(0)
-          }
-          el.addEventListener("pointermove", move)
-          el.addEventListener("pointerleave", leave)
-          return () => {
-            el.removeEventListener("pointermove", move)
-            el.removeEventListener("pointerleave", leave)
-          }
-        })
-
-      return () => {
-        window.removeEventListener("pointermove", onMove)
-        if (frame) window.cancelAnimationFrame(frame)
-        cleanups.forEach((cleanup) => cleanup())
-      }
     },
     { dependencies: [reducedMotion, locale, lite], revertOnUpdate: true }
   )

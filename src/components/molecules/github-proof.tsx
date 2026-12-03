@@ -54,9 +54,9 @@ export async function GithubProof() {
         className="scroll-mt-20 grid min-h-[22rem] content-between gap-8 border-3 border-border-brutal bg-card p-5 shadow-brutal lg:min-h-[25rem] lg:p-6"
       >
         <header className="flex items-center justify-between gap-4">
-          <p className="system-label">{t("github.proofLabel")}</p>
+          <p className="font-mono text-xs font-semibold text-foreground">{t("github.proofLabel")}</p>
           <span className="font-mono text-[11px] text-muted-foreground">
-            OFFLINE
+            Offline
           </span>
         </header>
         <div className="grid gap-3">
@@ -94,8 +94,8 @@ export async function GithubProof() {
       className="scroll-mt-20 grid min-h-[22rem] content-between gap-5 border-3 border-border-brutal bg-card p-4 shadow-brutal sm:p-5 lg:min-h-[25rem] lg:p-6"
     >
       <header className="flex items-center justify-between gap-4">
-        <p className="system-label">{t("github.proofLabel")}</p>
-        <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground uppercase">
+        <p className="font-mono text-xs font-semibold text-foreground">{t("github.proofLabel")}</p>
+        <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
           <span className="size-1.5 bg-primary" aria-hidden />
           {t("github.live")}
         </span>
@@ -123,12 +123,12 @@ export async function GithubProof() {
               index > 0 ? "border-l border-border pl-3 sm:pl-4" : "pr-3"
             }
           >
-            <dd className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
-              {metric.value}
-            </dd>
-            <dt className="mt-1 font-mono text-[10px] leading-tight tracking-[0.12em] text-muted-foreground uppercase">
+            <dt className="font-mono text-[11px] leading-tight text-muted-foreground">
               {metric.label}
             </dt>
+            <dd className="mt-1 font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+              {metric.value}
+            </dd>
           </div>
         ))}
       </dl>
@@ -173,23 +173,17 @@ export async function CurrentGithubPreview() {
     )
   }
 
-  const metrics = [
-    {
-      label: t("collage.contrib"),
-      value: stats.contributions.toLocaleString(locale),
-    },
-    { label: t("collage.repos"), value: stats.repos.toLocaleString(locale) },
-    {
-      label: t("collage.organizations"),
-      value: stats.organizations.length.toLocaleString(locale),
-    },
-  ]
+  const contributions = stats.contributions.toLocaleString(locale)
+  const meta = [
+    `${stats.repos.toLocaleString(locale)} ${t("collage.repos").toLocaleLowerCase(locale)}`,
+    `${stats.organizations.length.toLocaleString(locale)} ${t("collage.organizations").toLocaleLowerCase(locale)}`,
+  ].join(" · ")
 
   return (
     <a
       href="#github-activity"
       aria-label={t("currently.githubOpen")}
-      className="group grid h-full content-start gap-3 p-4 transition-colors duration-150 hover:bg-muted/60 dark:hover:bg-background dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-border motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
+      className="group grid h-full content-start gap-2 p-4 transition-colors duration-150 hover:bg-muted/60 dark:hover:bg-background dark:hover:ring-1 dark:hover:ring-inset dark:hover:ring-border motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <p className="system-label">03 / {t("currently.githubLabel")}</p>
@@ -198,19 +192,13 @@ export async function CurrentGithubPreview() {
           aria-hidden
         />
       </div>
-      <dl className="grid grid-cols-3 gap-2">
-        {metrics.map((metric) => (
-          <div key={metric.label} className="grid gap-0.5">
-            <dd className="font-heading text-lg font-semibold tracking-tight text-foreground">
-              {metric.value}
-            </dd>
-            <dt className="font-mono text-[8px] leading-tight tracking-[0.08em] text-muted-foreground uppercase">
-              {metric.label}
-            </dt>
-          </div>
-        ))}
-      </dl>
-      <span className="system-link">{t("currently.githubOpen")}</span>
+      <p className="currently-value tabular-nums">
+        {contributions} {t("collage.contrib")}
+      </p>
+      <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
+        {meta}
+      </p>
+      <span className="system-link mt-1">{t("currently.githubOpen")}</span>
     </a>
   )
 }

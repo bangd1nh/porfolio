@@ -96,7 +96,7 @@ export function MobileProfileTerminal({
           <span className="size-2 bg-primary" />
           <span className="size-2 bg-muted-foreground/35" />
         </span>
-        <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
+        <span className="text-[10px] font-semibold text-muted-foreground">
           profile.sh
         </span>
       </header>

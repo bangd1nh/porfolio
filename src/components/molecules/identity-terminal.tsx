@@ -182,7 +182,7 @@ export function IdentityTerminal({ className }: IdentityTerminalProps) {
           <span className="size-2 rounded-none bg-primary" />
           <span className="size-2 rounded-none bg-muted-foreground/35" />
         </span>
-        <span className="truncate text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
+        <span className="truncate text-[10px] font-semibold text-muted-foreground">
           terminal
         </span>
       </div>

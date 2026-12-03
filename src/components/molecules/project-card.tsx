@@ -68,7 +68,6 @@ export function ProjectCard({
     return (
       <article
         id={`project-${id}`}
-        data-spotlight
         className={cn(
           "project-card group/card grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] border-3 border-border-brutal bg-card shadow-brutal-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-rows-1 sm:items-center sm:gap-x-5 sm:p-5",
           className
@@ -89,7 +88,7 @@ export function ProjectCard({
         </div>
 
         <div className="grid min-w-0 gap-1.5 p-4 sm:p-0">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          <p className="font-mono text-[11px] font-semibold text-muted-foreground">
             {period}
           </p>
           <h3 className="font-heading text-lg font-semibold tracking-tight break-words sm:text-xl">
@@ -115,7 +114,6 @@ export function ProjectCard({
     return (
       <article
         id={`project-${id}`}
-        data-spotlight
         className={cn(
           "project-card group/card grid h-full min-h-0 grid-rows-[auto_auto_auto] border-3 border-primary lg:grid-rows-[minmax(0,1fr)_auto_auto] [--card-shadow:var(--foreground)] bg-card shadow-[5px_5px_0_0_var(--foreground)]",
           className
@@ -138,11 +136,11 @@ export function ProjectCard({
 
         <div className="grid min-h-0 gap-3 p-5 short:gap-2 short:py-4 sm:p-6">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+            <p className="font-mono text-[11px] font-semibold text-muted-foreground">
               {period}
             </p>
             {featuredBadgeLabel ? (
-              <span className="inline-flex h-6 items-center border border-primary bg-primary px-2 font-mono text-[9px] font-semibold tracking-wide text-primary-foreground uppercase">
+              <span className="inline-flex h-6 items-center border border-primary bg-primary px-2 font-mono text-[10px] font-semibold text-primary-foreground">
                 {featuredBadgeLabel}
               </span>
             ) : null}
@@ -165,7 +163,6 @@ export function ProjectCard({
   return (
     <article
       id={`project-${id}`}
-      data-spotlight
       className={cn(
         "project-card group/card grid h-full min-h-0 grid-rows-[auto_minmax(0,1fr)] border-3 border-border-brutal bg-card shadow-brutal-sm lg:grid-cols-[minmax(6.5rem,30%)_minmax(0,1fr)] lg:grid-rows-1",
         className
@@ -187,7 +184,7 @@ export function ProjectCard({
 
       <div className="grid min-h-0 content-between gap-3 p-4 lg:p-5 short:py-3">
         <div className="grid min-h-0 gap-1.5">
-          <p className="font-mono text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:text-[11px]">
+          <p className="font-mono text-[10px] font-semibold text-muted-foreground sm:text-[11px]">
             {period}
           </p>
           <h3 className="font-heading text-base font-semibold tracking-tight break-words sm:text-lg xl:text-xl">

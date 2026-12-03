@@ -53,11 +53,11 @@ export function SectionHeading({
   )
 }
 
-/** Oversized outline numeral that drifts behind a screen. */
+/** Oversized outline numeral behind a screen. */
 export function SectionWatermark({ index, className }: { index: number; className?: string }) {
   return (
     <span aria-hidden className={cn("section-watermark", className)}>
-      <span data-parallax="0.18" className="block">
+      <span className="block">
         {pad(index)}
       </span>
     </span>

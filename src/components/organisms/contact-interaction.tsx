@@ -168,12 +168,12 @@ export function ContactInteraction() {
           data-reveal="up"
           className="grid w-full grid-cols-2 border-3 border-border-brutal bg-card shadow-brutal lg:w-[22rem]"
         >
-          <p className="col-span-2 flex items-center gap-2 border-b-2 border-border-brutal bg-primary px-4 py-2 font-mono text-[10px] font-bold tracking-[0.14em] text-primary-foreground uppercase">
-            <span className="pulse-dot size-1.5 bg-primary-foreground" aria-hidden />
+          <p className="col-span-2 flex items-center gap-2 border-b-2 border-border-brutal bg-primary px-4 py-2 font-mono text-[10px] font-bold text-primary-foreground">
+            <span className="size-1.5 bg-primary-foreground" aria-hidden />
             {t("status")}
           </p>
           <div className="grid gap-1 px-4 py-3 short:py-2">
-            <p className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="font-mono text-[10px] text-muted-foreground">
               {t("localTime")}
             </p>
             <p className="font-mono text-xl font-bold tracking-tight tabular-nums">
@@ -181,7 +181,7 @@ export function ContactInteraction() {
             </p>
           </div>
           <div className="grid gap-1 border-l-2 border-border-brutal px-4 py-3 short:py-2">
-            <p className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="font-mono text-[10px] text-muted-foreground">
               {t("timeZone")}
             </p>
             <p className="font-mono text-xl font-bold tracking-tight">GMT+7</p>
@@ -192,7 +192,7 @@ export function ContactInteraction() {
       {/* ——— Composer + live preview ——— */}
       <div className="grid min-h-0 gap-6 lg:grid-cols-10 lg:items-center lg:gap-x-[var(--page-col-gap)]">
         <div data-reveal="up" className="grid min-h-0 content-start gap-5 lg:col-span-5 short:gap-3">
-          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
             <span className="size-1.5 rotate-45 bg-primary" aria-hidden />
             {t("composerHint")}
           </p>
@@ -242,7 +242,7 @@ export function ContactInteraction() {
                     aria-pressed={selected}
                     data-selected={selected}
                     onClick={() => toggleCap(block.labelKey)}
-                    className="composer-chip inline-flex min-h-10 items-center gap-2 border-2 border-border-brutal px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase short:min-h-8 short:py-1"
+                    className="composer-chip inline-flex min-h-10 items-center gap-2 border-2 border-border-brutal px-3 py-1.5 font-mono text-[11px] font-semibold short:min-h-8 short:py-1"
                   >
                     <span
                       className="composer-chip-box grid size-3.5 place-items-center border border-current"
@@ -271,7 +271,7 @@ export function ContactInteraction() {
               {related.length === 0 ? (
                   <span
                     key="empty"
-                    className="grid min-h-12 flex-1 place-items-center border-2 border-dashed border-foreground/20 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase"
+                    className="grid min-h-12 flex-1 place-items-center border-2 border-dashed border-foreground/20 font-mono text-[10px] text-muted-foreground"
                   >
                     ↑ {t("stepCaps")}
                   </span>
@@ -294,7 +294,7 @@ export function ContactInteraction() {
                             <span className="truncate font-heading text-sm font-semibold tracking-tight">
                               {title}
                             </span>
-                            <span className="truncate font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase group-hover:text-primary-foreground/70">
+                            <span className="truncate font-mono text-[10px] text-muted-foreground group-hover:text-primary-foreground/70">
                               {projectT(`items.${project.id}.descriptor`)}
                             </span>
                           </span>
@@ -323,18 +323,18 @@ export function ContactInteraction() {
               <span className="size-2.5 border border-foreground/40" />
               <span className="size-2.5 border border-foreground/40" />
             </span>
-            <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase">
+            <p className="font-mono text-[10px] font-bold">
               {t("newMessage")}
             </p>
           </header>
           <p className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-4 py-2.5 text-sm short:py-2">
-            <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {t("to")}
             </span>
             <span className="truncate font-semibold">{contactLinks.email}</span>
           </p>
           <p className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-4 py-2.5 text-sm short:py-2">
-            <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {t("subject")}
             </span>
             <span key={subject} className="motion-flash truncate font-semibold">
@@ -365,7 +365,7 @@ export function ContactInteraction() {
             </p>
           </div>
           <footer className="flex flex-wrap gap-2 border-t-2 border-border-brutal px-4 py-3">
-            <span data-magnetic="0.2" className="inline-flex flex-1">
+            <span className="inline-flex flex-1">
               <Button
                 className="group min-h-11 w-full rounded-none"
                 nativeButton={false}
@@ -446,7 +446,7 @@ function ChannelContent({
   return (
     <>
       <span className="relative z-1 grid min-w-0 gap-1">
-        <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase transition-colors group-hover/channel:text-primary-foreground/70">
+        <span className="flex items-center gap-2 font-mono text-[10px] text-muted-foreground transition-colors group-hover/channel:text-primary-foreground/70">
           {icon}
           {label}
         </span>

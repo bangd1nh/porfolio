@@ -40,7 +40,7 @@ export function ProfileMetaItem({
         <Icon className="size-4" aria-hidden />
       </span>
       <div className="grid gap-0.5">
-        <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <p className="text-xs font-semibold text-muted-foreground">
           {label}
         </p>
         <p className="text-sm font-semibold text-foreground md:text-base">{value}</p>

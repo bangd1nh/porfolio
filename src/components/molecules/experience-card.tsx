@@ -38,7 +38,7 @@ export function ExperienceCard({
             <h3 className="font-heading text-lg font-semibold tracking-tight md:text-xl">
               {company}
             </h3>
-            <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
+            <p className="text-xs font-semibold text-muted-foreground">
               {period}
             </p>
           </div>

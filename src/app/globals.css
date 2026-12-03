@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 /* Desktop screens with little height — each section must still fit one screen. */
-@custom-variant short (@media (min-width: 1024px) and (max-height: 56rem));
+@custom-variant short (@media (min-width: 1024px) and (max-height: 60rem));
 
 @theme inline {
   --color-background: var(--background);
@@ -127,7 +127,7 @@
   --page-pad-inline: clamp(1rem, 4vw, 2.5rem);
   --page-col-gap: clamp(0.75rem, 2vw, 1.5rem);
   --site-dock-offset: 1rem;
-  --site-dock-height: 3rem;
+  --site-dock-height: 4.25rem;
 }
 
 .dark {
@@ -908,16 +908,8 @@ html[data-portfolio-boot="reduced"] .portfolio-loader {
 }
 
 .section-watermark > span {
-  color: transparent;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--foreground) 11%, transparent),
-    color-mix(in oklch, var(--primary) 4%, transparent) 70%,
-    transparent
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--foreground) 22%, transparent);
+  color: color-mix(in oklch, var(--foreground) 5%, transparent);
+  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--foreground) 18%, transparent);
 }
 
 /* Hero accent word — yellow block sweeps in behind it. */
@@ -1077,93 +1069,10 @@ html[data-portfolio-boot="reduced"] .portfolio-loader {
   letter-spacing: 0.06em;
   color: var(--primary-foreground);
   white-space: nowrap;
-  animation: hero-sticker-bob 5s ease-in-out infinite;
-}
-
-span:nth-of-type(odd) > .hero-sticker {
-  animation-duration: 6.5s;
-  animation-direction: reverse;
 }
 
 .dark .hero-sticker {
   border-color: var(--primary-foreground);
-}
-
-@keyframes hero-sticker-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-/* Hero — spinning availability badge */
-.hero-badge {
-  width: 7.5rem;
-  height: 7.5rem;
-  place-items: center;
-  border-radius: 9999px;
-  outline: none;
-}
-
-.hero-badge > * {
-  grid-area: 1 / 1;
-}
-
-.hero-badge-ring {
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  background: var(--card);
-  box-shadow:
-    0 0 0 2px var(--border-brutal),
-    4px 4px 0 2px var(--shadow-color);
-  fill: var(--foreground);
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  animation: hero-badge-spin 16s linear infinite;
-}
-
-.dark .hero-badge-ring {
-  box-shadow:
-    0 0 0 2px color-mix(in oklch, var(--foreground) 25%, transparent),
-    4px 4px 0 2px var(--primary);
-}
-
-.hero-badge-core {
-  display: grid;
-  width: 3rem;
-  height: 3rem;
-  place-items: center;
-  border-radius: 9999px;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  transition: transform 500ms var(--ease-out-expo);
-}
-
-.hero-badge:hover .hero-badge-ring,
-.hero-badge:focus-visible .hero-badge-ring {
-  animation-duration: 5s;
-}
-
-.hero-badge:hover .hero-badge-core,
-.hero-badge:focus-visible .hero-badge-core {
-  transform: scale(1.12) rotate(-45deg);
-}
-
-.hero-badge:focus-visible .hero-badge-ring {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-
-@keyframes hero-badge-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 /* Custom cursor — blend-difference dot + trailing ring, labelled on work rows. */
@@ -1302,6 +1211,10 @@ html.has-custom-cursor * {
   .section-rail {
     display: grid;
   }
+
+  :root {
+    --page-pad-inline: 3.5rem;
+  }
 }
 
 .section-rail-count {
@@ -1415,31 +1328,6 @@ html.has-custom-cursor * {
   to {
     transform: translateX(-50%);
   }
-}
-
-/* Pointer spotlight on cards */
-[data-spotlight] {
-  position: relative;
-  isolation: isolate;
-}
-
-[data-spotlight]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklch, var(--primary) 13%, transparent),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 350ms ease-out;
-}
-
-[data-spotlight][data-spotlight-active="true"]::after {
-  opacity: 1;
 }
 
 /* Project cards */
@@ -1881,17 +1769,7 @@ html.has-custom-cursor * {
 
 /* Case study */
 .case-sticker {
-  animation: case-sticker-float 5s ease-in-out infinite;
-}
-
-@keyframes case-sticker-float {
-  0%,
-  100% {
-    transform: rotate(-3deg) translateY(0);
-  }
-  50% {
-    transform: rotate(-1deg) translateY(-8px);
-  }
+  transform: rotate(-3deg);
 }
 
 .case-toc-link {
@@ -2296,30 +2174,6 @@ html.has-custom-cursor * {
   -webkit-text-stroke-color: var(--primary);
 }
 
-/* Live dot */
-.pulse-dot {
-  position: relative;
-}
-
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  animation: pulse-dot 1.8s var(--ease-out-expo) infinite;
-}
-
-@keyframes pulse-dot {
-  from {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
 /* Scroll cue */
 .scroll-cue-line {
   position: relative;
@@ -2462,14 +2316,10 @@ html.has-custom-cursor * {
 /* Sections out of view (PageMotion sets data-offscreen) pause their loops. */
 [data-offscreen="true"] .marquee-track,
 [data-offscreen="true"] .terminal-caret,
-[data-offscreen="true"] .hero-sticker,
-[data-offscreen="true"] .hero-badge-ring,
 [data-offscreen="true"] .pipeline-track,
 [data-offscreen="true"] .pipeline-packet,
 [data-offscreen="true"] .pipeline-node,
-[data-offscreen="true"] .case-sticker,
 [data-offscreen="true"] .id-card-swing,
-[data-offscreen="true"] .pulse-dot::after,
 [data-offscreen="true"] .scroll-cue-line::after {
   animation-play-state: paused;
 }
@@ -2477,29 +2327,21 @@ html.has-custom-cursor * {
 /* Lite motion tier (software rendering, see lib/motion-tier.ts): decorative
    loops would re-composite every frame forever without a GPU. Content-bearing
    motion (marquee, autoplay progress) stays. */
-html[data-motion="lite"] .hero-sticker,
-html[data-motion="lite"] .hero-badge-ring,
 html[data-motion="lite"] .pipeline-track,
 html[data-motion="lite"] .pipeline-packet,
 html[data-motion="lite"] .pipeline-node,
-html[data-motion="lite"] .case-sticker,
 html[data-motion="lite"] .id-card-swing,
-html[data-motion="lite"] .pulse-dot::after,
 html[data-motion="lite"] .scroll-cue-line::after {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .hero-sticker,
-  .hero-badge-ring,
   .pipeline-track,
   .pipeline-packet,
   .pipeline-node,
-  .case-sticker,
   .work-row-progress,
   .id-card-swing,
-  .pulse-dot::after,
   .scroll-cue-line::after,
   .section-rail-current {
     animation: none;
