@@ -1,21 +1,24 @@
 "use client"
 
 import { MessageCircle, SendHorizontal, X } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { useEffect, useId, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
   CHAT_API_URL,
   CHAT_LIMITS,
+  TURNSTILE_HEADER,
+  TURNSTILE_SITE_KEY,
   type ChatStreamEvent,
   type ChatTurn,
 } from "@/lib/chat/contract"
+import { useTurnstile } from "@/lib/chat/use-turnstile"
 import { cn } from "@/lib/utils"
 
 const SUGGESTION_KEYS = ["uctalent", "stack", "contact"] as const
 
-type ChatError = "unavailable" | "refused" | "rateLimited"
+type ChatError = "unavailable" | "refused" | "rateLimited" | "challenge"
 
 async function readStream(
   response: Response,
@@ -58,6 +61,11 @@ function ChatPanel() {
   const listRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const { containerRef: turnstileRef, getToken } = useTurnstile({
+    siteKey: TURNSTILE_SITE_KEY,
+    active: open,
+    language: useLocale(),
+  })
 
   useEffect(() => {
     if (!open) return
@@ -90,14 +98,21 @@ function ChatPanel() {
     let failure: ChatError | null = null
 
     try {
+      // Without a token the request still goes out; the service decides.
+      const token = await getToken()
+      const headers: Record<string, string> = { "Content-Type": "application/json" }
+      if (token) headers[TURNSTILE_HEADER] = token
+
       const response = await fetch(`${CHAT_API_URL}/api/chat`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ messages: history.slice(-CHAT_LIMITS.maxTurns) }),
         signal: controller.signal,
       })
       if (response.status === 429) {
         failure = "rateLimited"
+      } else if (response.status === 403) {
+        failure = "challenge"
       } else if (!response.ok) {
         failure = "unavailable"
       } else {
@@ -215,6 +230,8 @@ function ChatPanel() {
               void ask(input)
             }}
           >
+            {/* Turnstile shows here only when Cloudflare needs an interaction. */}
+            <div ref={turnstileRef} className="col-span-2 empty:hidden" />
             <textarea
               ref={inputRef}
               value={input}

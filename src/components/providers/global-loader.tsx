@@ -77,10 +77,10 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
     setIntroReady(true)
   }, [])
 
-  const revealSeenSession = useCallback((reducedMotion: boolean, onHomepage: boolean) => {
-    // Keep the initial overlay mounted until the same render that starts Swarm.
-    const bootState = onHomepage ? "complete" : "seen"
-    document.documentElement.dataset.portfolioBoot = reducedMotion ? "reduced" : bootState
+  const revealSeenSession = useCallback((reducedMotion: boolean) => {
+    document.documentElement.dataset.portfolioBoot = reducedMotion
+      ? "reduced"
+      : "seen"
 
     if (readyFrameRef.current) {
       window.cancelAnimationFrame(readyFrameRef.current)
@@ -169,15 +169,13 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
 
       clearRouteLoaderTransition()
 
-      // The homepage has its own entrance once the initial shell is ready.
       if (
-        pathname === "/" ||
         getSessionValue(PORTFOLIO_BOOT_SESSION_KEY) === "1" ||
         prefersReducedMotion()
       ) {
         const reducedMotion = prefersReducedMotion()
         setSessionValue(PORTFOLIO_BOOT_SESSION_KEY, "1")
-        revealSeenSession(reducedMotion, pathname === "/")
+        revealSeenSession(reducedMotion)
         return
       }
 
@@ -196,7 +194,7 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
         getSessionValue(PORTFOLIO_BOOT_SESSION_KEY) === "1" ||
         prefersReducedMotion()
       ) {
-        revealSeenSession(prefersReducedMotion(), pathname === "/")
+        revealSeenSession(prefersReducedMotion())
       }
       return
     }
@@ -204,7 +202,7 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
     navigationKeyRef.current = navigationKey
     if (!transitionActiveRef.current) startLoader()
     finishLoader()
-  }, [finishLoader, navigationKey, pathname, revealSeenSession, startLoader])
+  }, [finishLoader, navigationKey, revealSeenSession, startLoader])
 
   useEffect(() => {
     const onPopState = () => {

@@ -14,7 +14,6 @@ import { ProfileDetailSection } from "@/components/organisms/profile-detail-sect
 import { ProjectsSection } from "@/components/organisms/projects-section"
 import { SectionRail } from "@/components/organisms/section-rail"
 import { SiteDock } from "@/components/organisms/site-dock"
-import { ScrollSwarm } from "@/components/molecules/scroll-swarm"
 import { PageMotion } from "@/components/providers/page-motion"
 import { routing, type Locale } from "@/i18n/routing"
 import { buildPageMetadata, getHomeJsonLd } from "@/lib/seo"
@@ -63,7 +62,6 @@ export default async function HomePage({ params }: PageProps) {
       <SectionRail />
       <CustomCursor />
       <PageMotion />
-      <ScrollSwarm />
       <PageGrid className="relative z-10">
         <main data-snap className="contents">
           <HeroSection />

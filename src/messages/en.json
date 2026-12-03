@@ -515,7 +515,8 @@
     "errors": {
       "unavailable": "The assistant is unavailable right now. Please try again later.",
       "refused": "I can't help with that one. Ask me about Bang's work instead.",
-      "rateLimited": "Too many questions in a short time. Please wait a minute."
+      "rateLimited": "Too many questions in a short time. Please wait a minute.",
+      "challenge": "Couldn't verify your browser. Reload the page and try again."
     }
   }
 }

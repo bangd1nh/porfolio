@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
+import { useGlobalLoader } from "@/components/providers/global-loader"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
 const GLYPHS = "!<>-_\\/[]{}=+*^?#01ABCDEFXYZ"
@@ -13,8 +14,9 @@ type ScrambleTextProps = {
   className?: string
 }
 
-/** Text that decodes from random glyphs on hover. */
+/** Text that decodes from random glyphs after the intro, and again on hover. */
 export function ScrambleText({ text, className }: ScrambleTextProps) {
+  const { introReady } = useGlobalLoader()
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
   // null → show the real text; a string → mid-scramble frame.
   const [scrambled, setScrambled] = useState<string | null>(null)
@@ -43,6 +45,13 @@ export function ScrambleText({ text, className }: ScrambleTextProps) {
     }, FRAME_MS)
   }
 
+  useEffect(() => {
+    if (!introReady || reducedMotion) return
+    const delay = window.setTimeout(run, 350)
+    return () => window.clearTimeout(delay)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per intro
+  }, [introReady, reducedMotion, text])
+
   useEffect(
     () => () => {
       if (timer.current) window.clearInterval(timer.current)
@@ -51,14 +60,9 @@ export function ScrambleText({ text, className }: ScrambleTextProps) {
   )
 
   return (
-    <span
-      className={className}
-      onPointerEnter={(event) => {
-        if (!event.currentTarget.closest("[data-swarm-active]")) run()
-      }}
-    >
+    <span className={className} onPointerEnter={run}>
       <span className="sr-only">{text}</span>
-      <span aria-hidden data-swarm-name className="inline-block">{scrambled ?? text}</span>
+      <span aria-hidden>{scrambled ?? text}</span>
     </span>
   )
 }
