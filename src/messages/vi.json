@@ -515,7 +515,8 @@
     "errors": {
       "unavailable": "Trợ lý đang tạm thời không hoạt động. Bạn thử lại sau nhé.",
       "refused": "Mình không hỗ trợ câu này được. Bạn hỏi về công việc của Bảng nhé.",
-      "rateLimited": "Bạn hỏi hơi nhanh rồi. Đợi khoảng một phút rồi thử lại nhé."
+      "rateLimited": "Bạn hỏi hơi nhanh rồi. Đợi khoảng một phút rồi thử lại nhé.",
+      "challenge": "Chưa xác minh được trình duyệt của bạn. Tải lại trang rồi thử lại nhé."
     }
   }
 }

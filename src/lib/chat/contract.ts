@@ -7,6 +7,9 @@
 export const CHAT_API_URL =
   process.env.NEXT_PUBLIC_CHAT_API_URL?.replace(/\/$/, "") ?? ""
 
+/** Cloudflare Turnstile site key; without it the widget sends no token. */
+export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""
+
 export type ChatRole = "user" | "assistant"
 
 export type ChatTurn = {
@@ -17,6 +20,13 @@ export type ChatTurn = {
 export type ChatRequestBody = {
   messages: ChatTurn[]
 }
+
+/**
+ * Request header carrying a single-use Cloudflare Turnstile token. Required
+ * when the service has `TURNSTILE_SECRET_KEY`; a missing or invalid token
+ * gets `403 { error: "challenge_failed" }`.
+ */
+export const TURNSTILE_HEADER = "X-Turnstile-Token"
 
 /** One JSON object per line (NDJSON) in the `/api/chat` response body. */
 export type ChatStreamEvent =
