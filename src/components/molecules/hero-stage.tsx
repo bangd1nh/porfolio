@@ -17,7 +17,6 @@ export function HeroStage({ children, role, location, stack }: HeroStageProps) {
   return (
     <div className="hero-stage relative">
       <div
-        data-swarm-code
         className="hero-code absolute -top-14 -left-28 z-0 hidden w-[26rem] lg:block xl:-left-64 short:-top-8"
         aria-hidden
       >
@@ -47,11 +46,10 @@ export function HeroStage({ children, role, location, stack }: HeroStageProps) {
       </div>
 
       <div className="relative z-10">
-        <div data-swarm-card>{children}</div>
+        {children}
       </div>
 
       <span
-        data-swarm-accessory
         className="absolute -top-5 right-6 z-20 hidden rotate-6 lg:block"
         aria-hidden
       >

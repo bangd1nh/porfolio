@@ -11,7 +11,6 @@ import {
 import { ScrambleText } from "@/components/atoms/scramble-text"
 import { SplitWords } from "@/components/atoms/split-words"
 import { HeroStage } from "@/components/molecules/hero-stage"
-import { HeroSwarm } from "@/components/molecules/hero-swarm"
 import { TransitionLink } from "@/components/molecules/transition-link"
 import { Button } from "@/components/ui/button"
 import { resumeLinks } from "@/data/resume"
@@ -30,7 +29,7 @@ export async function HeroSection() {
       data-screen
       className={`page-section box-border scroll-mt-0 lg:grid-rows-[minmax(0,1fr)] ${VIEWPORT_SECTION}`}
     >
-      <HeroSwarm className="col-span-10 grid h-full min-h-0 grid-cols-10 grid-rows-[minmax(0,1fr)_auto] gap-x-[var(--page-col-gap)] gap-y-3 px-0 pt-6 pb-4 sm:gap-y-4 sm:pt-8 sm:pb-5 lg:gap-y-4 lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+0.5rem)] lg:pb-5">
+      <div className="col-span-10 grid h-full min-h-0 grid-cols-10 grid-rows-[minmax(0,1fr)_auto] gap-x-[var(--page-col-gap)] gap-y-3 px-0 pt-6 pb-4 sm:gap-y-4 sm:pt-8 sm:pb-5 lg:gap-y-4 lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+0.5rem)] lg:pb-5">
         <div className="col-span-10 grid min-h-0 grid-cols-10 content-center-safe gap-x-[var(--page-col-gap)] gap-y-6">
           <div className="col-span-10 grid content-center-safe gap-y-8 short:gap-y-5 lg:col-span-6 lg:pr-4 xl:col-span-7 xl:pr-10">
             <div className="grid gap-4 short:gap-3 sm:gap-5">
@@ -199,7 +198,7 @@ export async function HeroSection() {
             </div>
           </div>
         </section>
-      </HeroSwarm>
+      </div>
     </section>
   )
 }
