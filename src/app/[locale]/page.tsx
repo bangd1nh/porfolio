@@ -4,13 +4,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { JsonLd } from "@/components/atoms/json-ld"
-import { ContactSection } from "@/components/editorial/contact-section"
-import { Cover } from "@/components/editorial/cover"
-import { Masthead } from "@/components/editorial/masthead"
-import { ProfileSection } from "@/components/editorial/profile-section"
-import { ProjectsSection } from "@/components/editorial/projects-section"
-import { ED_CONTAINER } from "@/components/editorial/section-head"
-import { StackSection } from "@/components/editorial/stack-section"
+import { Contact } from "@/components/home/contact"
+import { Hero } from "@/components/home/hero"
+import { Profile } from "@/components/home/profile"
+import { Projects } from "@/components/home/projects"
+import { Signal } from "@/components/home/signal"
+import { Stack } from "@/components/home/stack"
 import { routing, type Locale } from "@/i18n/routing"
 import { buildPageMetadata, getHomeJsonLd } from "@/lib/seo"
 
@@ -51,16 +50,16 @@ export default async function HomePage({ params }: PageProps) {
   const t = await getTranslations({ locale, namespace: "metadata" })
 
   return (
-    <div className="ed min-h-full text-[17px] leading-relaxed">
+    <div className="home min-h-full text-[17px] leading-[1.55]">
       <JsonLd data={getHomeJsonLd(locale, t("ogSiteName"))} />
-      <Masthead />
-      <main className={ED_CONTAINER}>
-        <Cover />
-        <ProfileSection />
-        <ProjectsSection />
-        <StackSection />
+      <main>
+        <Hero />
+        <Profile />
+        <Projects />
+        <Signal />
+        <Stack />
+        <Contact />
       </main>
-      <ContactSection />
     </div>
   )
 }

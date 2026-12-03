@@ -519,79 +519,96 @@
       "challenge": "Couldn't verify your browser. Reload the page and try again."
     }
   },
-  "editorial": {
-    "masthead": {
-      "tagline": "Engineering notebook · Da Nang, GMT+7",
-      "home": "Back to top",
-      "language": "Language"
+  "home": {
+    "nav": {
+      "language": "Language",
+      "contactCta": "Contact"
     },
-    "cover": {
-      "kicker": "§ 00 — Fullstack Developer",
-      "note": "↑ what I do every day at UC Talent Labs",
+    "hero": {
+      "availability": "Available · full-time · remote · freelance",
+      "lead": "I build production-grade web systems",
+      "tail": "and AI-powered products.",
       "cv": "View resume",
-      "toc": "In this issue"
-    },
-    "figure": {
-      "label": "Figure 1",
-      "contributions": "GitHub contributions in the last 6 months",
-      "chartLabel": "{count} GitHub contributions per day over the last 6 months",
-      "caption": "Each square is a day; darker means more contributions.",
-      "note": "real data, refreshed hourly ↗"
+      "figure": "Figure 01 · {count} GitHub contributions · 6 months",
+      "figureHint": "Each character is a day",
+      "figureLabel": "{count} GitHub contributions over 6 months, drawn in characters, one per day",
+      "offline": "GitHub is temporarily unreachable",
+      "shippedWith": "Shipped with"
     },
     "profile": {
-      "note": "↑ digging into this now",
+      "tag": "Profile",
+      "lead": "Building scalable web apps with Next.js and NestJS,",
+      "tail": "expanding into software architecture and AI.",
+      "bio": "Born 01/2003, based in Da Nang. Studied at FPT University Da Nang (2021 – 2025), now a Fullstack Developer at UC Talent Labs.",
       "photoAlt": "Portrait of Nguyen Dinh Bang",
-      "photoCaption": "Nguyen Dinh Bang, Da Nang.",
+      "nowTitle": "Now",
+      "nowBody": "Fullstack Developer @ UC Talent Labs since 02/2026. Shipping end-to-end features across NestJS, FastAPI, Next.js and the React ATS.",
+      "nowLink": "See projects",
+      "journeyTitle": "Journey",
+      "journeyBody": "An OJT internship at FPT Software with Spring Boot and React, then production work on a SaaS hiring platform.",
+      "journeyLink": "Full resume",
+      "school": "FPT University",
+      "aiTitle": "AI focus",
+      "aiBody": "CV extraction and scoring pipelines, embeddings, semantic search and RAG job recommendations with re-ranking.",
+      "aiLink": "See stack",
       "now": "Present"
     },
     "projects": {
-      "ucAccent": "AI matching",
-      "ucNote": "I run the whole ATS platform ↓",
-      "capstoneNote": "← capstone project",
-      "figureCaption": "Figure 2. Illustration of the Smart ATS candidate pipeline, sample data.",
-      "quoteSource": "— AI pipeline built with FastAPI",
-      "role": "Role",
-      "stack": "Stack",
-      "shipped": "Shipped",
+      "tag": "Projects",
+      "title": "Things I've shipped to production",
+      "caseStudy": "Read case study",
+      "atsTitle": "Candidate pipeline",
+      "sample": "Illustration · sample data",
+      "aiTitle": "AI job recommendations",
+      "aiSteps": {
+        "cv": "CV",
+        "extract": "Gemini extraction",
+        "embed": "Embedding",
+        "rag": "RAG + re-rank",
+        "result": "Recommended jobs"
+      },
       "mock": {
-        "job": "Backend Engineer (NestJS)",
-        "open": "Open",
-        "sort": "Sorted by AI match",
         "applied": "Applied",
         "screening": "Screening",
         "interview": "Interview",
         "offer": "Offer",
         "match": "{score}% match",
-        "referred": "referred",
-        "slot": "Thu, 14:00 · Google Calendar",
-        "warranty": "In referral warranty"
+        "referred": "Referred",
+        "slot": "Thu · 14:00",
+        "warranty": "Warranty"
       }
     },
+    "signal": {
+      "label": "Numbers",
+      "contributions": "GitHub contributions · 6 months",
+      "projects": "Projects shipped",
+      "since": "Shipping since",
+      "marquee": "SHIP TO PRODUCTION ✳ BUILD · SHIP · REPEAT ✳"
+    },
     "stack": {
-      "hint": "Pick a technology to see where I used it.",
-      "used": "used",
+      "tag": "Stack",
+      "lead": "Pick a technology,",
+      "tail": "see where I used it.",
+      "usedIn": "Used in",
+      "used": "Used",
       "none": "Not in the projects on this page."
     },
     "contact": {
-      "lead": "Hi Bang, I'm looking for",
-      "for": "for",
-      "iam": "I'm",
-      "productPlaceholder": "our product",
-      "productLabel": "For which product or company",
-      "namePlaceholder": "your name",
-      "nameLabel": "Your name",
+      "tag": "Contact",
+      "tail": "Full-time, freelance or a collaboration.",
+      "intentLabel": "What are you looking for?",
       "intents": {
-        "fulltime": "a full-time fullstack dev",
-        "freelance": "someone for a freelance project",
-        "collab": "someone to build a product idea with"
+        "fulltime": "Full-time",
+        "freelance": "Freelance",
+        "collab": "Collaboration"
       },
-      "subjectFor": "About {product}",
-      "open": "Open in your email app",
-      "note": "or just write, no form needed"
+      "send": "Send email",
+      "copy": "Copy email",
+      "copied": "Copied"
     },
     "footer": {
       "copyright": "© {year} Nguyen Dinh Bang · Da Nang",
-      "colophon": "Set in Newsreader, Be Vietnam Pro, IBM Plex Mono and Patrick Hand"
+      "builtWith": "Next.js · Cloudflare Workers · Vercel"
     }
   }
 }

@@ -2311,87 +2311,85 @@ html[data-portfolio-boot="seen"]
 }
 
 /* ————————————————————————————————————————————————
- * Editorial homepage ("engineering notebook").
- * Paper and ink, one highlighter marker, red-pen margin notes.
+ * Homepage: stacked dark and cream sheets, one signal-yellow accent.
+ * Fixed palette, independent of the light/dark theme of other pages.
  * ———————————————————————————————————————————————— */
 :root {
-  --ed-paper: #f5f0e6;
-  --ed-raised: #fbf8f2;
-  --ed-ink: #1c1b18;
-  --ed-ink-2: #5b5549;
-  --ed-rule: rgb(28 27 24 / 0.16);
-  --ed-red: #a23b1e;
-  --ed-marker: #f2d24b;
-  --ed-cover: #1c1b18;
-  --ed-cover-ink: #f5f0e6;
-  --ed-cover-ink-2: #cfc8b8;
-  --ed-cover-red: #eba48d;
-}
-
-.dark {
-  --ed-paper: #171613;
-  --ed-raised: #201e1a;
-  --ed-ink: #ede6d8;
-  --ed-ink-2: #b1a999;
-  --ed-rule: rgb(237 230 216 / 0.16);
-  --ed-red: #eba48d;
-  --ed-marker: rgb(242 210 75 / 0.4);
-  --ed-cover: #0d0c0a;
-  --ed-cover-ink: #ede6d8;
-  --ed-cover-ink-2: #b1a999;
-  --ed-cover-red: #eba48d;
+  --home-ink: #0f0f0e;
+  --home-panel: #1a1a18;
+  --home-panel-2: #232321;
+  --home-card: #1f1f1d;
+  --home-cream: #fbfaf6;
+  --home-cream-2: #f2f0eb;
+  --home-sand: #edebe5;
+  --home-text: #121211;
+  --home-muted: #5f5e59;
+  --home-light: #f4f3ef;
+  --home-light-2: #a3a29c;
+  --home-grey: #8a8984;
+  --home-accent: #f5d547;
 }
 
 @theme inline {
-  --color-ed-paper: var(--ed-paper);
-  --color-ed-raised: var(--ed-raised);
-  --color-ed-ink: var(--ed-ink);
-  --color-ed-ink-2: var(--ed-ink-2);
-  --color-ed-rule: var(--ed-rule);
-  --color-ed-red: var(--ed-red);
-  --color-ed-marker: var(--ed-marker);
-  --color-ed-cover: var(--ed-cover);
-  --color-ed-cover-ink: var(--ed-cover-ink);
-  --color-ed-cover-ink-2: var(--ed-cover-ink-2);
-  --color-ed-cover-red: var(--ed-cover-red);
-  --font-ed-serif: var(--font-newsreader), Georgia, serif;
-  --font-ed-sans: var(--font-be-vietnam), system-ui, sans-serif;
-  --font-ed-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --font-ed-hand: var(--font-patrick-hand), "Comic Sans MS", cursive;
+  --color-home-ink: var(--home-ink);
+  --color-home-panel: var(--home-panel);
+  --color-home-panel-2: var(--home-panel-2);
+  --color-home-card: var(--home-card);
+  --color-home-cream: var(--home-cream);
+  --color-home-cream-2: var(--home-cream-2);
+  --color-home-sand: var(--home-sand);
+  --color-home-text: var(--home-text);
+  --color-home-muted: var(--home-muted);
+  --color-home-light: var(--home-light);
+  --color-home-light-2: var(--home-light-2);
+  --color-home-grey: var(--home-grey);
+  --color-home-accent: var(--home-accent);
+  --font-home-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-home-display: var(--font-archivo), var(--font-inter-tight), sans-serif;
+  --font-home-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-.ed {
-  background: var(--ed-paper);
-  color: var(--ed-ink);
-  font-family: var(--font-be-vietnam), system-ui, sans-serif;
+.home {
+  background: var(--home-cream);
+  color: var(--home-text);
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
 }
 
-.ed a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.ed :focus-visible {
-  outline: 2px solid var(--ed-red);
+.home :focus-visible {
+  outline: 2px solid var(--home-accent);
   outline-offset: 3px;
 }
 
-/* Highlighter stroke behind one phrase per section. */
-.ed-marker {
-  background-image: linear-gradient(to top, var(--ed-marker) 0 0.34em, transparent 0.34em);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+/* Wide, heavy display cut for numbers and the marquee. */
+.home-display {
+  font-family: var(--font-archivo), var(--font-inter-tight), sans-serif;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
 }
 
-/* Diagonal hatch for image wells. */
-.ed-hatch {
-  background-image: repeating-linear-gradient(
-    135deg,
-    color-mix(in oklch, var(--ed-ink) 5%, transparent) 0 10px,
-    transparent 10px 20px
-  );
+/* Dot grid on dark product panels. */
+.home-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
-.ed-cover a:hover {
-  color: var(--ed-cover-red);
+@keyframes home-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-marquee {
+  animation: home-marquee 32s linear infinite;
+}
+
+[data-offscreen="true"] .home-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-marquee {
+    animation: none;
+  }
 }
