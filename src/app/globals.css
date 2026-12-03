@@ -2309,3 +2309,89 @@ html[data-portfolio-boot="seen"]
   :is([data-hero-reveal], [data-hero-headline]) {
   visibility: hidden;
 }
+
+/* ————————————————————————————————————————————————
+ * Editorial homepage ("engineering notebook").
+ * Paper and ink, one highlighter marker, red-pen margin notes.
+ * ———————————————————————————————————————————————— */
+:root {
+  --ed-paper: #f5f0e6;
+  --ed-raised: #fbf8f2;
+  --ed-ink: #1c1b18;
+  --ed-ink-2: #5b5549;
+  --ed-rule: rgb(28 27 24 / 0.16);
+  --ed-red: #a23b1e;
+  --ed-marker: #f2d24b;
+  --ed-cover: #1c1b18;
+  --ed-cover-ink: #f5f0e6;
+  --ed-cover-ink-2: #cfc8b8;
+  --ed-cover-red: #eba48d;
+}
+
+.dark {
+  --ed-paper: #171613;
+  --ed-raised: #201e1a;
+  --ed-ink: #ede6d8;
+  --ed-ink-2: #b1a999;
+  --ed-rule: rgb(237 230 216 / 0.16);
+  --ed-red: #eba48d;
+  --ed-marker: rgb(242 210 75 / 0.4);
+  --ed-cover: #0d0c0a;
+  --ed-cover-ink: #ede6d8;
+  --ed-cover-ink-2: #b1a999;
+  --ed-cover-red: #eba48d;
+}
+
+@theme inline {
+  --color-ed-paper: var(--ed-paper);
+  --color-ed-raised: var(--ed-raised);
+  --color-ed-ink: var(--ed-ink);
+  --color-ed-ink-2: var(--ed-ink-2);
+  --color-ed-rule: var(--ed-rule);
+  --color-ed-red: var(--ed-red);
+  --color-ed-marker: var(--ed-marker);
+  --color-ed-cover: var(--ed-cover);
+  --color-ed-cover-ink: var(--ed-cover-ink);
+  --color-ed-cover-ink-2: var(--ed-cover-ink-2);
+  --color-ed-cover-red: var(--ed-cover-red);
+  --font-ed-serif: var(--font-newsreader), Georgia, serif;
+  --font-ed-sans: var(--font-be-vietnam), system-ui, sans-serif;
+  --font-ed-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-ed-hand: var(--font-patrick-hand), "Comic Sans MS", cursive;
+}
+
+.ed {
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-family: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+.ed a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ed :focus-visible {
+  outline: 2px solid var(--ed-red);
+  outline-offset: 3px;
+}
+
+/* Highlighter stroke behind one phrase per section. */
+.ed-marker {
+  background-image: linear-gradient(to top, var(--ed-marker) 0 0.34em, transparent 0.34em);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Diagonal hatch for image wells. */
+.ed-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--ed-ink) 5%, transparent) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+.ed-cover a:hover {
+  color: var(--ed-cover-red);
+}
