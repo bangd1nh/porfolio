@@ -37,7 +37,24 @@ export function mapProjectCard(project: ProjectItem, t: ProjectsTranslate) {
   }
 }
 
-export function mapProjectDetail(project: ProjectItem, t: ProjectsTranslate) {
+export type ShippedWork = {
+  lead: string
+  items: readonly { title: string; description?: string }[]
+}
+
+/** Text-only consumers share the same feature boundaries as the case study. */
+export function shippedWorkLines({ lead, items }: ShippedWork) {
+  const lines = items.map(({ title, description }) =>
+    description ? `${title} — ${description}` : title
+  )
+  return [lead, ...lines].filter(Boolean)
+}
+
+export function mapProjectDetail(
+  project: ProjectItem,
+  t: ProjectsTranslate,
+  shipped: ShippedWork
+) {
   return {
     id: project.id,
     icon: project.icon,
@@ -50,7 +67,9 @@ export function mapProjectDetail(project: ProjectItem, t: ProjectsTranslate) {
     ),
     caseStudies: project.highlightKeys.map((key) => ({
       label: t(`caseStudy.${key}`),
-      text: t(projectMessageKey(project.id, `highlights.${key}`)),
+      text: key === "shipped"
+        ? shippedWorkLines(shipped).join("\n")
+        : t(projectMessageKey(project.id, `highlights.${key}`)),
     })),
     proof: [
       project.teamSize === 1

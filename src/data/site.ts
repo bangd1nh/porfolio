@@ -34,8 +34,7 @@ export const HOME_SECTIONS = [
 export type HomeSectionId = (typeof HOME_SECTIONS)[number]
 
 /**
- * One screen per section: at least a full viewport everywhere, and exactly one
- * snapped viewport on desktop (box-border so height includes padding).
+ * Fill the viewport, but let longer translations and zoomed text expand it.
  */
 export const VIEWPORT_SECTION =
-  "relative isolate min-h-svh overflow-x-clip lg:box-border lg:h-svh lg:min-h-0 lg:overflow-hidden"
+  "relative isolate min-h-svh overflow-x-clip lg:box-border lg:overflow-clip"

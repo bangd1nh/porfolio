@@ -20,7 +20,7 @@ export function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   if (!mounted) {
-    return <div aria-hidden className="size-11 rounded-none lg:size-8" />
+    return <div aria-hidden className="size-11 rounded-[var(--radius)] lg:size-8" />
   }
 
   const isDark = resolvedTheme === "dark"
@@ -35,7 +35,7 @@ export function ThemeToggle() {
       }}
       aria-label={t("toggle")}
       className={cn(
-        "grid size-11 cursor-pointer place-items-center rounded-none lg:size-8",
+        "grid size-11 cursor-pointer place-items-center rounded-[var(--radius)] lg:size-8",
         "text-muted-foreground transition-colors duration-150 motion-reduce:transition-none",
         "hover:bg-muted hover:text-foreground",
         "focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",

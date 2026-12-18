@@ -14,8 +14,7 @@ type UseDockVisibilityOptions = {
 }
 
 /**
- * Compact sticky-header reveal — desktop only.
- * Shows on scroll up or top-edge hover; hides after deliberate downward scroll.
+ * Show navigation on scroll up, at the page edges, or on desktop top-edge hover.
  */
 export function useDockVisibility({ menuOpen = false }: UseDockVisibilityOptions = {}) {
   const isDesktop = useMediaQuery("(min-width: 1024px)")
@@ -31,8 +30,21 @@ export function useDockVisibility({ menuOpen = false }: UseDockVisibilityOptions
   }, [menuOpen])
 
   useEffect(() => {
-    if (!isDesktop || reducedMotion) {
-      return
+    if (reducedMotion) return
+
+    if (!isDesktop) {
+      let previous = window.scrollY
+      const followScroll = () => {
+        // Clamp rubber-band overscroll so releasing a swipe cannot hide the dock.
+        const end = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+        const y = Math.min(end, Math.max(0, window.scrollY))
+        const edge = y < 48 || y >= end - 2
+        if (!edge && Math.abs(y - previous) < 18) return
+        setVisible(edge || y < previous)
+        previous = y
+      }
+      window.addEventListener("scroll", followScroll, { passive: true })
+      return () => window.removeEventListener("scroll", followScroll)
     }
 
     const clearHideTimer = () => {
@@ -88,7 +100,7 @@ export function useDockVisibility({ menuOpen = false }: UseDockVisibilityOptions
     }
   }, [isDesktop, reducedMotion])
 
-  const alwaysVisible = !isDesktop || reducedMotion
+  const alwaysVisible = reducedMotion
 
   return {
     visible: alwaysVisible || visible || menuOpen,

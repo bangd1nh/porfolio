@@ -71,7 +71,7 @@ export function CaseStudyToc({ label, chapters, className }: CaseStudyTocProps) 
                 <span className="font-mono text-[10px] font-bold tracking-[0.12em]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="truncate">{chapter.label}</span>
+                <span className="leading-snug">{chapter.label}</span>
               </a>
             </li>
           )

@@ -1,63 +1,42 @@
-import { SkillIcon } from "@/components/atoms/skill-icon"
-
-type HeroStageProps = {
-  children: React.ReactNode
-  role: string
-  location: string
-  stack: readonly string[]
-}
-
-/**
- * Layered hero composition — a code window behind the GitHub card and one
- * tech sticker pinned to its corner.
- */
-export function HeroStage({ children, role, location, stack }: HeroStageProps) {
-  const stackLiteral = stack.map((item) => `"${item}"`)
-
+/** Dotted projection of the particle atom for first paint and low-motion visits. */
+export function HeroStage() {
   return (
-    <div className="hero-stage relative">
-      <div
-        className="hero-code absolute -top-14 -left-28 z-0 hidden w-[26rem] lg:block xl:-left-64 short:-top-8"
-        aria-hidden
-      >
-        <div className="border-3 border-border-brutal bg-card shadow-brutal">
-          <div className="flex items-center gap-2 border-b-2 border-border-brutal px-3 py-2">
-            <span className="size-2 bg-primary" />
-            <span className="size-2 border border-foreground/40" />
-            <span className="size-2 border border-foreground/40" />
-            <span className="ml-2 font-mono text-[10px] text-muted-foreground">bang.config.ts</span>
-          </div>
-          <pre className="overflow-hidden px-4 py-3 font-mono text-[11px] leading-[1.7] xl:text-xs">
-            <code>
-              <span className="code-line"><span className="code-key">const</span> bang = {"{"}</span>
-              <span className="code-line">  role: <span className="code-str">&quot;{role}&quot;</span>,</span>
-              <span className="code-line">  stack: [{stackLiteral.map((item, index) => (
-                <span key={item}>
-                  <span className="code-str">{item}</span>
-                  {index < stackLiteral.length - 1 ? ", " : ""}
-                </span>
-              ))}],</span>
-              <span className="code-line">  based: <span className="code-str">&quot;{location}&quot;</span>,</span>
-              <span className="code-line">  shipping: <span className="code-key">true</span>,</span>
-              <span className="code-line">{"}"}<span className="terminal-caret" /></span>
-            </code>
-          </pre>
-        </div>
-      </div>
-
-      <div className="relative z-10">
-        {children}
-      </div>
-
-      <span
-        className="absolute -top-5 right-6 z-20 hidden rotate-6 lg:block"
-        aria-hidden
-      >
-        <span className="hero-sticker">
-          <SkillIcon name="Next.js" className="size-4" />
-          Next.js
-        </span>
-      </span>
-    </div>
+    <svg
+      aria-hidden
+      className="orbital-sketch pointer-events-none block"
+      viewBox="-160 -160 320 320"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeDasharray="0.25 3"
+    >
+      <g transform="rotate(26)">
+        {Array.from({ length: 33 }, (_, i) => {
+          const latitude = (i - 16) / 17
+          const radius = 64 * Math.sqrt(1 - latitude ** 2)
+          return (
+            <ellipse
+              key={i}
+              cy={latitude * 60}
+              rx={radius}
+              ry={radius * 0.35}
+              strokeDashoffset={i * 0.7}
+              opacity={0.45 + 0.45 * Math.abs(latitude)}
+            />
+          )
+        })}
+      </g>
+      {[-28, 32, 92].map((angle, i) => (
+        <g
+          key={angle}
+          transform={`rotate(${angle})`}
+          className={i === 1 ? "text-blue-800 dark:text-sky-300" : undefined}
+        >
+          <ellipse rx="138" ry="52" strokeWidth="1.4" />
+          <ellipse rx="141" ry="55" opacity="0.5" strokeDashoffset="1.5" />
+          <circle cx={i === 2 ? -138 : 138} r="3" fill="currentColor" stroke="none" />
+        </g>
+      ))}
+    </svg>
   )
 }

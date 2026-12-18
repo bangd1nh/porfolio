@@ -4,9 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { CustomCursor } from "@/components/atoms/custom-cursor"
-import { DotField } from "@/components/atoms/dot-field"
 import { JsonLd } from "@/components/atoms/json-ld"
 import { PageGrid } from "@/components/atoms/page-grid"
+import { CinematicWorld } from "@/components/three/cinematic-world"
 import { ContactCtaSection } from "@/components/organisms/contact-cta-section"
 import { FeaturedStackSection } from "@/components/organisms/featured-stack-section"
 import { HeroSection } from "@/components/organisms/hero-section"
@@ -57,7 +57,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <div className="relative min-h-full">
       <JsonLd data={getHomeJsonLd(locale, t("ogSiteName"))} />
-      <DotField />
+      <CinematicWorld />
       <SiteDock />
       <SectionRail />
       <CustomCursor />

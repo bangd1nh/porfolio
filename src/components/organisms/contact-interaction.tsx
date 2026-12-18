@@ -152,7 +152,7 @@ export function ContactInteraction() {
           </div>
           <h2
             data-reveal="title"
-            className="font-heading text-[clamp(2.5rem,min(7.5vw,13svh),9rem)] leading-[0.95] font-bold tracking-[-0.05em] text-balance short:text-[clamp(2.5rem,min(6vw,9svh),5rem)]"
+            className="font-heading text-[clamp(2rem,10vw,3.25rem)] leading-[1.04] sm:text-[clamp(2.5rem,min(7.5vw,13svh),9rem)] sm:leading-[0.95] font-bold tracking-[-0.05em] text-balance short:text-[clamp(2.5rem,min(6vw,9svh),5rem)]"
           >
             <SplitWords text={t("title")} />
           </h2>
@@ -166,10 +166,11 @@ export function ContactInteraction() {
 
         <aside
           data-reveal="up"
-          className="grid w-full grid-cols-2 border-3 border-border-brutal bg-card shadow-brutal lg:w-[22rem]"
+          data-spotlight
+          className="studio-panel studio-reticle grid w-full grid-cols-2 overflow-hidden rounded-[var(--radius)] lg:w-[22rem]"
         >
-          <p className="col-span-2 flex items-center gap-2 border-b-2 border-border-brutal bg-primary px-4 py-2 font-mono text-[10px] font-bold text-primary-foreground">
-            <span className="size-1.5 bg-primary-foreground" aria-hidden />
+          <p className="col-span-2 flex items-center gap-2 border-b border-border bg-primary px-4 py-2 font-mono text-[10px] font-bold text-primary-foreground">
+            <span className="size-1.5 rounded-full bg-primary-foreground" aria-hidden />
             {t("status")}
           </p>
           <div className="grid gap-1 px-4 py-3 short:py-2">
@@ -180,7 +181,7 @@ export function ContactInteraction() {
               <time suppressHydrationWarning>{time}</time>
             </p>
           </div>
-          <div className="grid gap-1 border-l-2 border-border-brutal px-4 py-3 short:py-2">
+          <div className="grid gap-1 border-l border-border px-4 py-3 short:py-2">
             <p className="font-mono text-[10px] text-muted-foreground">
               {t("timeZone")}
             </p>
@@ -213,7 +214,7 @@ export function ContactInteraction() {
                     aria-checked={selected}
                     data-selected={selected}
                     onClick={() => setIntent(item)}
-                    className="composer-option min-h-11 truncate border-2 border-border-brutal px-3 py-2.5 text-sm font-semibold short:min-h-9 short:py-1.5"
+                    className="composer-option min-h-11 [overflow-wrap:anywhere] rounded-[var(--radius)] border border-border-brutal px-1 py-2.5 text-xs sm:px-3 sm:text-sm font-semibold short:min-h-9 short:py-1.5"
                   >
                     {t(`intents.${item}`)}
                   </button>
@@ -232,7 +233,7 @@ export function ContactInteraction() {
                 </span>
               ) : null}
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {buildBlocks.map((block) => {
                 const selected = caps.includes(block.labelKey)
                 return (
@@ -242,7 +243,7 @@ export function ContactInteraction() {
                     aria-pressed={selected}
                     data-selected={selected}
                     onClick={() => toggleCap(block.labelKey)}
-                    className="composer-chip inline-flex min-h-10 items-center gap-2 border-2 border-border-brutal px-3 py-1.5 font-mono text-[11px] font-semibold short:min-h-8 short:py-1"
+                    className="composer-chip inline-flex min-h-11 lg:min-h-10 items-center gap-2 rounded-[var(--radius)] border border-border-brutal px-3 py-1.5 font-mono text-[11px] font-semibold short:min-h-8 short:py-1"
                   >
                     <span
                       className="composer-chip-box grid size-3.5 place-items-center border border-current"
@@ -261,7 +262,7 @@ export function ContactInteraction() {
             <p
               className={cn(
                 "flex items-center gap-2 font-heading text-lg font-semibold tracking-tight transition-opacity duration-300 short:text-base",
-                related.length === 0 && "opacity-40"
+                related.length === 0 && "text-muted-foreground dark:text-foreground dark:opacity-40"
               )}
             >
               <span className="font-mono text-[10px] font-bold text-primary">03</span>
@@ -271,7 +272,7 @@ export function ContactInteraction() {
               {related.length === 0 ? (
                   <span
                     key="empty"
-                    className="grid min-h-12 flex-1 place-items-center border-2 border-dashed border-foreground/20 font-mono text-[10px] text-muted-foreground"
+                    className="grid min-h-12 flex-1 place-items-center border-2 border-dashed border-foreground/20 bg-card font-mono dark:bg-transparent text-[10px] text-muted-foreground"
                   >
                     ↑ {t("stepCaps")}
                   </span>
@@ -314,34 +315,35 @@ export function ContactInteraction() {
         <article
           data-reveal="up"
           data-reveal-delay="0.1"
+          data-spotlight
           aria-label={t("newMessage")}
-          className="grid max-h-full min-h-0 grid-rows-[auto_auto_auto_minmax(0,1fr)_auto] border-3 border-border-brutal bg-card shadow-brutal lg:col-span-5"
+          className="studio-panel studio-reticle grid max-h-full min-h-0 grid-rows-[auto_auto_auto_minmax(0,1fr)_auto] overflow-hidden rounded-[var(--radius)] lg:col-span-5"
         >
-          <header className="flex items-center gap-3 border-b-2 border-border-brutal px-4 py-2.5">
+          <header className="flex items-center gap-3 border-b border-border px-4 py-2.5">
             <span className="flex gap-1.5" aria-hidden>
-              <span className="size-2.5 bg-primary" />
-              <span className="size-2.5 border border-foreground/40" />
-              <span className="size-2.5 border border-foreground/40" />
+              <span className="size-2 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
+              <span className="size-2 rounded-full border border-foreground/30" />
+              <span className="size-2 rounded-full border border-foreground/30" />
             </span>
             <p className="font-mono text-[10px] font-bold">
               {t("newMessage")}
             </p>
           </header>
-          <p className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-4 py-2.5 text-sm short:py-2">
+          <p className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-3 py-2.5 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:px-4 text-sm short:py-2">
             <span className="font-mono text-[10px] text-muted-foreground">
               {t("to")}
             </span>
             <span className="truncate font-semibold">{contactLinks.email}</span>
           </p>
-          <p className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-4 py-2.5 text-sm short:py-2">
+          <p className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-2 border-b border-border px-3 py-2.5 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:px-4 text-sm short:py-2">
             <span className="font-mono text-[10px] text-muted-foreground">
               {t("subject")}
             </span>
-            <span key={subject} className="motion-flash truncate font-semibold">
+            <span key={subject} className="motion-flash font-semibold [overflow-wrap:anywhere] lg:truncate">
               {subject}
             </span>
           </p>
-          <div className="min-h-0 overflow-y-auto px-4 py-4 text-sm leading-relaxed [scrollbar-width:thin] sm:text-base short:py-3 short:text-sm">
+          <div data-lenis-prevent className="min-h-0 overflow-y-auto px-4 py-4 text-sm leading-relaxed [scrollbar-width:thin] sm:text-base short:py-3 short:text-sm">
             <p>{t("greeting")}</p>
             <p className="mt-3">
               <span key={intent} className="motion-flash">
@@ -364,10 +366,11 @@ export function ContactInteraction() {
               <span className="terminal-caret" aria-hidden />
             </p>
           </div>
-          <footer className="flex flex-wrap gap-2 border-t-2 border-border-brutal px-4 py-3">
+          <footer className="grid grid-cols-2 gap-2 border-t border-border p-3 max-[360px]:grid-cols-1 sm:flex sm:flex-wrap sm:px-4">
             <span className="inline-flex flex-1">
               <Button
-                className="group min-h-11 w-full rounded-none"
+                data-magnetic
+                className="group min-h-11 w-full max-sm:px-1 max-sm:text-[11px] max-sm:tracking-wider"
                 nativeButton={false}
                 render={<a href={mailto} />}
               >
@@ -383,7 +386,8 @@ export function ContactInteraction() {
             <Button
               type="button"
               variant="outline"
-              className="min-h-11 rounded-none"
+              data-magnetic
+              className="min-h-11 max-sm:px-1 max-sm:text-[11px] max-sm:tracking-wider"
               onClick={copyEmail}
             >
               {copied ? (
@@ -400,7 +404,7 @@ export function ContactInteraction() {
       {/* ——— Channels ——— */}
       <ul
         data-reveal-group
-        className="grid grid-cols-1 border-2 border-border-brutal sm:grid-cols-2 lg:grid-cols-4"
+        className="studio-panel grid grid-cols-1 overflow-hidden rounded-[var(--radius)] sm:grid-cols-2 lg:grid-cols-4"
       >
         {channels.map((channel) => {
           const Icon = channel.icon
@@ -450,7 +454,7 @@ function ChannelContent({
           {icon}
           {label}
         </span>
-        <span className="truncate font-heading text-base font-semibold tracking-tight sm:text-lg">
+        <span className="font-heading text-base font-semibold tracking-tight [overflow-wrap:anywhere] sm:text-lg lg:text-base xl:text-lg">
           {value}
         </span>
       </span>

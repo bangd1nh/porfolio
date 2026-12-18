@@ -52,6 +52,7 @@ function monthLabels(
   let lastMonth = -1
 
   weeks.forEach((week, weekIndex) => {
+    if (weeks.length - weekIndex < 3) return
     const firstDay = week.days[0]
     if (!firstDay) return
     const month = new Date(`${firstDay.date}T00:00:00`).getMonth()
@@ -107,10 +108,11 @@ export function GithubActivity({
   const [inView, setInView] = useState(true)
   const labels = monthLabels(weeks, locale)
   const summaryLabel = `${contributions.toLocaleString(locale)} ${contributionsLabel}`
+  const cellSize = `clamp(7px, calc((100cqw + 2px) / ${Math.max(1, weeks.length)} - 2px), 12px)`
   const cell = compact
-    ? "size-2.5 shrink-0 rounded-none"
+    ? "size-(--day-size) shrink-0 rounded-none"
     : "size-[11px] shrink-0 rounded-none"
-  const cellTrack = compact ? "h-3 w-2.5" : "h-3 w-[11px]"
+  const cellTrack = compact ? "h-3 w-(--day-size)" : "h-3 w-[11px]"
   const weekGap = compact ? "gap-0.5" : "gap-[3px]"
 
   const orgBlurb = (org: GithubOrganization) => {
@@ -153,6 +155,7 @@ export function GithubActivity({
   return (
     <div
       ref={rootRef}
+      style={compact ? ({ containerType: "inline-size", "--day-size": cellSize } as CSSProperties) : undefined}
       className={cn(
         "grid w-full max-w-full min-w-0 gap-2 justify-items-start border border-border bg-card",
         compact ? "p-3" : "gap-3 p-4",
@@ -264,11 +267,11 @@ export function GithubActivity({
       ) : null}
 
       {organizations.length > 0 ? (
-        <details className="grid gap-2">
-          <summary className="flex min-h-11 cursor-pointer items-center text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
+        <details className="w-full min-w-0">
+          <summary className="min-h-11 cursor-pointer list-inside py-3 text-xs sm:py-0 font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0">
             {organizationsLabel}
           </summary>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="mt-2 flex flex-wrap gap-2">
             {organizations.map((org) => (
               <li key={org.login}>
                 <Tooltip>
@@ -278,7 +281,7 @@ export function GithubActivity({
                         href={org.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground transition-colors duration-150 hover:bg-muted motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground transition-colors duration-150 hover:bg-muted motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:min-h-0"
                       />
                     }
                   >

@@ -93,7 +93,7 @@ export async function ProfileDetailSection() {
         titleClassName="short:text-4xl"
       />
 
-      <div className="col-span-10 grid min-h-0 grid-cols-10 gap-x-[var(--page-col-gap)] gap-y-10 lg:gap-y-0">
+      <div className="col-span-10 grid min-h-0 grid-cols-10 gap-x-[var(--page-col-gap)] gap-y-7 lg:gap-y-0">
         <div data-reveal-group className="col-span-10 grid min-h-0 lg:col-span-4 xl:col-span-4">
           <IdCard
             label={t("card.label")}
@@ -114,7 +114,7 @@ export async function ProfileDetailSection() {
         <div className="col-span-10 grid min-h-0 content-start gap-6 lg:col-span-6 lg:grid-rows-[auto_auto_minmax(0,1fr)] lg:pl-4 xl:pl-8 short:gap-4">
           <p
             data-reveal="words"
-            className="font-heading text-2xl leading-[1.25] font-semibold tracking-tight text-balance sm:text-3xl xl:text-[2.4rem] short:text-2xl"
+            className="font-heading text-xl leading-[1.3] font-semibold tracking-tight text-balance sm:text-3xl sm:leading-[1.25] xl:text-[2.4rem] short:text-2xl"
           >
             {accentAt < 0 ? (
               <SplitWords text={statement} />
@@ -136,14 +136,14 @@ export async function ProfileDetailSection() {
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`grid gap-1 py-4 short:py-3 ${index > 0 ? "border-l-2 border-border-brutal pl-4 sm:pl-6" : "pr-4"}`}
+                className={`grid gap-1 py-4 short:py-3 ${index > 0 ? "border-l-2 border-border-brutal pl-2 sm:pl-6" : "pr-4"}`}
               >
                 <dt className="order-2 font-mono text-[10px] text-muted-foreground">
                   {stat.label}
                 </dt>
                 <dd
                   data-count={stat.count}
-                  className="order-1 font-heading text-4xl leading-none font-bold tracking-tighter sm:text-5xl short:text-4xl"
+                  className="order-1 font-heading text-3xl leading-none font-bold tracking-tighter sm:text-5xl short:text-4xl"
                 >
                   {stat.value}
                 </dd>

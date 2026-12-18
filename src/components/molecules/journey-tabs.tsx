@@ -86,17 +86,17 @@ export function JourneyTabs({ entries, label, currentLabel, className }: Journey
               data-active={selected}
               data-passed={index <= active}
               onClick={() => setActive(index)}
-              className="journey-stop group/stop grid min-w-0 cursor-pointer justify-items-start gap-2 pr-3 text-left outline-none"
+              className="journey-stop group/stop grid min-h-11 min-w-0 cursor-pointer content-start justify-items-start gap-2 pr-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring sm:pr-3"
             >
-              <span className="max-w-full truncate font-mono text-[9px] leading-4 tracking-[0.06em] whitespace-nowrap text-muted-foreground sm:text-[10px] sm:tracking-[0.12em]">
+              <span className="hidden max-w-full font-mono text-[9px] sm:block leading-4 tracking-[0.06em] whitespace-nowrap text-muted-foreground sm:text-[10px] sm:tracking-[0.12em]">
                 {item.period}
               </span>
               <span className="journey-node" aria-hidden />
               <span className="grid min-w-0 gap-0.5">
-                <span className="journey-stop-title truncate font-heading text-base font-semibold tracking-tight sm:text-lg">
+                <span className="journey-stop-title font-heading text-sm leading-tight font-semibold tracking-tight text-balance sm:text-lg">
                   {item.title}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">{item.subtitle}</span>
+                <span className="hidden text-xs text-muted-foreground sm:block">{item.subtitle}</span>
               </span>
             </button>
           )
@@ -107,18 +107,19 @@ export function JourneyTabs({ entries, label, currentLabel, className }: Journey
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${active}`}
-        className="relative max-h-full min-h-0 self-start overflow-hidden border-3 border-border-brutal bg-card shadow-brutal"
+        data-spotlight
+        className="studio-panel studio-reticle relative max-h-full min-h-0 self-start overflow-hidden rounded-[var(--radius)]"
       >
           <article
             key={entry.id}
             className={cn(
-              "grid content-start gap-3 p-5 short:gap-2 short:p-4",
+              "grid content-start gap-3 p-4 sm:p-5 short:gap-2 short:p-4",
               animate && "motion-enter"
             )}
           >
             <header className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center bg-primary text-primary-foreground shadow-brutal-sm">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[var(--radius)] bg-primary text-primary-foreground shadow-[0_8px_20px_-6px_color-mix(in_oklch,var(--primary)_55%,transparent)]">
                   <Icon className="size-4" aria-hidden />
                 </span>
                 <div className="grid min-w-0 gap-0.5">
@@ -151,7 +152,7 @@ export function JourneyTabs({ entries, label, currentLabel, className }: Journey
                   <li
                     key={bullet}
                     className={cn(
-                      "grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 text-sm leading-relaxed",
+                      "grid grid-cols-[1rem_minmax(0,1fr)] gap-2 text-sm leading-relaxed sm:grid-cols-[1.5rem_minmax(0,1fr)]",
                       index >= COMPACT_BULLETS && "short:hidden",
                       animate && "motion-enter-x"
                     )}

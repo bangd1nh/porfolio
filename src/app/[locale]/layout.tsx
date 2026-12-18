@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import {
   Caveat,
   Geist_Mono,
@@ -10,9 +10,10 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation"
 
 import { ChatWidget } from "@/components/organisms/chat-widget"
+import { GlobalLoaderProvider } from "@/components/providers/global-loader"
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { ThemeTransition } from "@/components/providers/theme-transition"
-import { GlobalLoaderProvider } from "@/components/providers/global-loader"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { profileContent } from "@/data/profile"
 import { routing, type Locale } from "@/i18n/routing"
@@ -51,6 +52,8 @@ const caveatHandwriting = Caveat({
   subsets: ["latin", "latin-ext"],
   weight: "variable",
 })
+
+export const viewport: Viewport = { viewportFit: "cover" }
 
 type LayoutProps = {
   children: React.ReactNode
@@ -138,6 +141,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={cn(
         "h-full",
@@ -162,14 +166,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body className="min-h-full">
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <ThemeTransition>
             <TooltipProvider delay={200}>
               <NextIntlClientProvider messages={messages}>
-                <GlobalLoaderProvider>{children}</GlobalLoaderProvider>
+                <SmoothScrollProvider>
+                  <GlobalLoaderProvider>{children}</GlobalLoaderProvider>
+                </SmoothScrollProvider>
                 <ChatWidget />
               </NextIntlClientProvider>
             </TooltipProvider>

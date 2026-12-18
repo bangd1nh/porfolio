@@ -2,6 +2,7 @@
 
 import { useRef } from "react"
 
+import { TransitionLink } from "@/components/molecules/transition-link"
 import { prefersReducedMotion, scrollToHashSection } from "@/lib/scroll-to-section"
 import { cn } from "@/lib/utils"
 
@@ -42,14 +43,15 @@ export function NavLink({
   onNavigate,
 }: NavLinkProps) {
   const activatedRef = useRef(false)
+  const Anchor = href.startsWith("#") ? "a" : TransitionLink
 
   return (
-    <a
+    <Anchor
       href={href}
       aria-current={isActive ? "location" : undefined}
       data-nav-active={isActive ? "true" : undefined}
       className={cn(
-        "group relative flex min-h-11 cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-2 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase lg:min-h-0 xl:px-3",
+        "group relative flex min-h-11 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-2.5 py-2 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase lg:min-h-0 xl:px-3",
         "transition-colors duration-150 motion-reduce:transition-none after:absolute after:right-2.5 after:bottom-0.5 after:left-2.5 after:h-px after:origin-left after:bg-primary after:transition-transform after:duration-150 motion-reduce:after:transition-none",
         "hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
         isActive
@@ -58,7 +60,7 @@ export function NavLink({
         className
       )}
       onPointerDown={(event) => {
-        if (event.button !== 0 || !href.startsWith("#")) return
+        if (event.pointerType !== "mouse" || event.button !== 0 || !href.startsWith("#")) return
         event.preventDefault()
         event.currentTarget.setPointerCapture(event.pointerId)
         activatedRef.current = true
@@ -69,14 +71,17 @@ export function NavLink({
       onPointerUp={releasePointerCapture}
       onPointerCancel={releasePointerCapture}
       onClick={(event) => {
-        if (!href.startsWith("#")) return
+        if (!href.startsWith("#")) {
+          onNavigate?.()
+          return
+        }
         event.preventDefault()
         if (activatedRef.current) {
           activatedRef.current = false
           return
         }
         activateHashLink(href)
-        if (onNavigate) window.setTimeout(onNavigate, 450)
+        onNavigate?.()
       }}
     >
       {index !== undefined ? (
@@ -85,6 +90,6 @@ export function NavLink({
         </span>
       ) : null}
       <span>{label}</span>
-    </a>
+    </Anchor>
   )
 }
