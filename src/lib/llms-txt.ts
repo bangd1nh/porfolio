@@ -2,6 +2,7 @@ import { contactLinks } from "@/data/contact"
 import { experienceContent } from "@/data/experience"
 import { profileContent } from "@/data/profile"
 import { projectsContent } from "@/data/projects"
+import { shippedWorkLines } from "@/lib/project-content"
 import { getAbsoluteUrl } from "@/lib/seo"
 import en from "@/messages/en.json"
 
@@ -108,7 +109,13 @@ export function buildLlmsFullTxt() {
 
   const projectBlocks = projectsContent.map((project) => {
     const copy = en.projects.items[project.id]
-    const highlights = lookupNotes(copy.highlights, project.highlightKeys)
+    const highlights = lookupNotes(
+      {
+        ...copy.highlights,
+        shipped: shippedWorkLines(copy.highlights.shipped).join("\n- "),
+      },
+      project.highlightKeys
+    )
     const repos = [
       project.githubUrl ? `Repository: ${project.githubUrl}` : "",
       project.githubBackendUrl ? `Backend: ${project.githubBackendUrl}` : "",

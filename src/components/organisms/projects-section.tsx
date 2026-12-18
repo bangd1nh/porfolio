@@ -1,12 +1,8 @@
 import { getTranslations } from "next-intl/server"
 
-import {
-  SectionHeading,
-  SectionWatermark,
-} from "@/components/molecules/section-heading"
+import { SectionHeading } from "@/components/molecules/section-heading"
 import { WorkIndex, type WorkIndexProject } from "@/components/organisms/work-index"
 import { FEATURED_PROJECT_ID, projectsContent } from "@/data/projects"
-import { VIEWPORT_SECTION } from "@/data/site"
 
 const PROOF_PREVIEW = 4
 
@@ -34,29 +30,30 @@ export async function ProjectsSection() {
     <section
       id="projects"
       data-screen
-      className={`page-section box-border content-start gap-y-6 pt-10 pb-12 sm:pt-12 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-6 lg:py-8 short:gap-y-4 short:py-6 ${VIEWPORT_SECTION}`}
+      className="page-section work-reel relative isolate"
     >
-      <SectionWatermark index={3} />
-      <SectionHeading
-        index={3}
-        label={t("badge")}
-        title={t("title")}
-        description={t("description")}
-        titleClassName="short:text-4xl"
-        descriptionClassName="max-w-3xl"
-      />
-      <WorkIndex
-        projects={projects}
-        labels={{
-          viewDetails: t("viewDetails"),
-          live: t("live"),
-          featured: t("featuredProjectBadge"),
-          role: t("caseStudy.role"),
-          stack: t("caseStudy.stack"),
-          cursorView: t("cursorView"),
-          cursorLive: t("cursorLive"),
-        }}
-      />
+      <div className="work-pin relative col-span-full grid grid-cols-subgrid content-start gap-y-6 pt-10 pb-12 sm:pt-12 lg:grid-rows-[auto_minmax(0,1fr)] lg:py-8 short:gap-y-4 short:py-6">
+        <SectionHeading
+          index={3}
+          label={t("badge")}
+          title={t("title")}
+          description={t("description")}
+          titleClassName="short:text-4xl"
+          descriptionClassName="max-w-3xl"
+        />
+        <WorkIndex
+          projects={projects}
+          labels={{
+            viewDetails: t("viewDetails"),
+            live: t("live"),
+            featured: t("featuredProjectBadge"),
+            role: t("caseStudy.role"),
+            stack: t("caseStudy.stack"),
+            cursorView: t("cursorView"),
+            cursorLive: t("cursorLive"),
+          }}
+        />
+      </div>
     </section>
   )
 }

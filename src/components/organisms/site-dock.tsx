@@ -1,6 +1,6 @@
 "use client"
 
-import { Menu, X } from "lucide-react"
+import { House, Menu, X } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 
@@ -11,6 +11,7 @@ import { TransitionLink } from "@/components/molecules/transition-link"
 import { Button } from "@/components/ui/button"
 import { HOME_SECTIONS, NAV_ITEMS } from "@/data/site"
 import { useDockVisibility } from "@/hooks/use-dock-visibility"
+import { usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 function getNavHref(sectionId: string) {
@@ -19,9 +20,16 @@ function getNavHref(sectionId: string) {
 
 export function SiteDock() {
   const t = useTranslations("site")
+  const pathname = usePathname()
+  const home = pathname === "/"
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeHref, setActiveHref] = useState("#about")
+  const currentHref = home
+    ? activeHref
+    : pathname.startsWith("/projects/") ? "#projects" : null
   const menuId = useId()
+  const dockRef = useRef<HTMLElement>(null)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
   const progressRef = useRef<HTMLSpanElement>(null)
   const navRef = useRef<HTMLElement>(null)
   const indicatorRef = useRef<HTMLSpanElement>(null)
@@ -55,20 +63,34 @@ export function SiteDock() {
     const resize = new ResizeObserver(place)
     resize.observe(nav)
     return () => resize.disconnect()
-  }, [activeHref, t])
+  }, [activeHref, pathname, t])
 
   useEffect(() => {
     if (!menuOpen) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false)
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus({ preventScroll: true })
+      }
     }
-
+    const onOutside = (event: PointerEvent) => {
+      if (!dockRef.current?.contains(event.target as Node)) setMenuOpen(false)
+    }
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const close = () => setMenuOpen(false)
+    desktop.addEventListener("change", close)
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    window.addEventListener("pointerdown", onOutside)
+    return () => {
+      desktop.removeEventListener("change", close)
+      window.removeEventListener("keydown", onKeyDown)
+      window.removeEventListener("pointerdown", onOutside)
+    }
   }, [menuOpen])
 
   useEffect(() => {
+    if (!home) return
     const sections = HOME_SECTIONS.map((id) => document.getElementById(id)).filter(
       (section): section is HTMLElement => section !== null
     )
@@ -87,7 +109,7 @@ export function SiteDock() {
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [])
+  }, [home])
 
   useEffect(() => {
     let frame = 0
@@ -98,6 +120,7 @@ export function SiteDock() {
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${progress})`
       }
+      if (!home) return
       if (progress >= 0.995) setActiveHref("#contact")
       else if (window.scrollY <= 1) setActiveHref("#about")
     }
@@ -113,26 +136,27 @@ export function SiteDock() {
       window.removeEventListener("resize", requestUpdate)
       if (frame) window.cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [home])
 
   return (
-    <header className={cn("site-dock", visible && "site-dock-visible")}>
+    <header ref={dockRef} className={cn("site-dock", visible && "site-dock-visible")}>
       <span className="page-progress" aria-hidden>
         <span ref={progressRef} />
       </span>
       {menuOpen ? (
         <nav
           id={menuId}
+          data-lenis-prevent
           aria-label={t("mobileNavigation")}
-          className="mb-2 grid gap-1 border-3 border-border-brutal bg-card p-2 shadow-brutal lg:hidden"
+          className="studio-panel-heavy mb-2 grid gap-1 overflow-y-auto overscroll-contain rounded-[var(--radius)] p-2 lg:hidden"
         >
           {NAV_ITEMS.map((item, index) => (
             <NavLink
               key={item.href}
-              href={item.href}
+              href={home ? item.href : `/${item.href}`}
               label={t(`nav.${item.labelKey}`)}
               index={index}
-              isActive={activeHref === item.href}
+              isActive={currentHref === item.href}
               className="px-4 py-3 text-foreground"
               onNavigate={() => setMenuOpen(false)}
             />
@@ -140,13 +164,19 @@ export function SiteDock() {
         </nav>
       ) : null}
 
-      <div className="grid grid-flow-col items-center gap-2 border-3 border-border-brutal bg-card px-3 py-2 shadow-brutal sm:gap-3 sm:px-4">
+      <div className="studio-panel-heavy grid grid-flow-col items-center gap-1 rounded-[var(--radius)] px-2 py-1 sm:gap-3 sm:px-4 lg:py-2">
         <TransitionLink
           href="/"
-          className="font-heading inline-flex min-h-11 shrink-0 items-center text-sm tracking-tight transition-opacity duration-150 hover:opacity-80 motion-reduce:transition-none sm:text-base lg:min-h-8"
+          aria-label={t("name")}
+          data-magnetic
+          className="font-heading inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold tracking-tight transition-opacity duration-150 hover:opacity-85 motion-reduce:transition-none sm:text-base lg:min-h-8"
           onClick={() => setMenuOpen(false)}
         >
-          {t("name")}
+          <House className="dock-home-icon hidden size-4" aria-hidden />
+          <span className="dock-wordmark inline-flex items-center gap-2">
+            <span className="size-2 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" aria-hidden />
+            {t("name")}
+          </span>
         </TransitionLink>
 
         <span
@@ -163,21 +193,22 @@ export function SiteDock() {
           {NAV_ITEMS.map((item, index) => (
             <NavLink
               key={item.href}
-              href={item.href}
+              href={home ? item.href : `/${item.href}`}
               label={t(`nav.${item.labelKey}`)}
               index={index}
-              isActive={activeHref === item.href}
+              isActive={currentHref === item.href}
               sharedIndicator
             />
           ))}
         </nav>
 
-        <div className="grid grid-flow-col items-center gap-1.5">
+        <div className="dock-controls grid grid-flow-col items-center gap-1 lg:gap-1.5">
           <Button
+            ref={menuButtonRef}
             type="button"
             variant="outline"
             size="icon-lg"
-            className="rounded-none lg:hidden"
+            className="order-last lg:hidden"
             aria-expanded={menuOpen}
             aria-controls={menuId}
             aria-label={menuOpen ? t("menuClose") : t("menuOpen")}
@@ -190,7 +221,7 @@ export function SiteDock() {
             )}
           </Button>
 
-          <div className="grid grid-flow-col items-center gap-1.5 border-3 border-border-brutal p-1 shadow-brutal-sm">
+          <div className="dock-preferences grid grid-flow-col items-center gap-0.5 rounded-[var(--radius)] lg:gap-1 lg:border lg:border-border lg:bg-muted/50 lg:p-1">
             <ThemeToggle />
             <LocaleSwitcher />
           </div>

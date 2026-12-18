@@ -93,8 +93,8 @@ export function IdCard({
             <span>{serial}</span>
           </header>
 
-          <div className="grid gap-5 p-5 short:gap-4 short:p-4">
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+          <div className="grid gap-4 p-4 sm:gap-5 sm:p-5 short:gap-4 short:p-4">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
               <div className="id-card-photo">
                 {photo ? (
                   <Image
@@ -109,10 +109,10 @@ export function IdCard({
                 )}
               </div>
               <div className="grid min-w-0 gap-1.5">
-                <p className="font-heading text-2xl leading-tight font-bold tracking-tight xl:text-[1.75rem] short:text-xl">
+                <p className="font-heading text-xl leading-tight sm:text-2xl font-bold tracking-tight xl:text-[1.75rem] short:text-xl">
                   {name}
                 </p>
-                <p className="font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+                <p className="font-mono text-[10px] tracking-[0.07em] sm:text-[11px] sm:tracking-[0.12em] text-muted-foreground uppercase">
                   {role}
                 </p>
                 <p className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-foreground uppercase">
@@ -122,14 +122,14 @@ export function IdCard({
               </div>
             </div>
 
-            <dl className="grid grid-cols-2 border-2 border-border-brutal">
+            <dl className="grid grid-cols-2 rounded-[var(--radius)] border border-border">
               {facts.map((fact) => (
                 <div
                   key={fact.label}
                   className={
                     fact.wide
-                      ? "col-span-2 grid gap-1 border-t-2 border-border-brutal px-3 py-2.5 first:border-t-0"
-                      : "grid gap-1 px-3 py-2.5 odd:border-r-2 odd:border-border-brutal"
+                      ? "col-span-2 grid gap-1 border-t border-border px-3 py-2.5 first:border-t-0"
+                      : "grid gap-1 px-3 py-2.5 odd:border-r odd:border-border"
                   }
                 >
                   <dt className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">

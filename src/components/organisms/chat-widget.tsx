@@ -153,9 +153,9 @@ function ChatPanel() {
           id={panelId}
           role="dialog"
           aria-label={t("title")}
-          className="grid h-[min(32rem,calc(100dvh-12rem))] w-[min(24rem,calc(100vw-2rem))] lg:h-[min(32rem,calc(100dvh-7rem))] grid-rows-[auto_minmax(0,1fr)_auto] border-3 border-border-brutal bg-card shadow-brutal"
+          className="studio-panel-heavy grid h-[min(32rem,calc(100dvh-12rem))] w-[min(24rem,calc(100vw-2rem))] lg:h-[min(32rem,calc(100dvh-7rem))] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-[var(--radius)]"
         >
-          <header className="flex items-start justify-between gap-3 border-b-3 border-border-brutal bg-primary px-4 py-3 text-primary-foreground">
+          <header className="flex items-start justify-between gap-3 border-b border-border bg-primary px-4 py-3 text-primary-foreground">
             <div className="grid gap-0.5">
               <h2 className="font-heading text-base leading-tight">{t("title")}</h2>
               <p className="text-xs opacity-80">{t("subtitle")}</p>
@@ -174,6 +174,7 @@ function ChatPanel() {
           <div
             ref={listRef}
             aria-live="polite"
+            data-lenis-prevent
             className="grid content-start gap-3 overflow-y-auto overscroll-contain px-4 py-4 text-sm"
           >
             <p className="max-w-[85%] border-2 border-border-brutal bg-muted px-3 py-2">
@@ -224,7 +225,7 @@ function ChatPanel() {
           </div>
 
           <form
-            className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t-3 border-border-brutal p-3"
+            className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-border p-3"
             onSubmit={(event) => {
               event.preventDefault()
               void ask(input)
@@ -262,6 +263,7 @@ function ChatPanel() {
 
       <Button
         size="icon"
+        data-magnetic
         aria-label={open ? t("close") : t("open")}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}

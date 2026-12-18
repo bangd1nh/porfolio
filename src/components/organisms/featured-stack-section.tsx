@@ -2,13 +2,14 @@ import {
   SectionHeading,
   SectionWatermark,
 } from "@/components/molecules/section-heading"
-import {
-  SkillStackExplorer,
-  skillKey,
-} from "@/components/molecules/skill-stack-explorer"
+import { SkillStackExplorer } from "@/components/molecules/skill-stack-explorer"
 import type { ProjectId } from "@/data/projects"
 import { VIEWPORT_SECTION } from "@/data/site"
 import { getTranslations } from "next-intl/server"
+
+function skillKey(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "")
+}
 
 const PRIMARY = [
   "TypeScript",
@@ -51,17 +52,22 @@ export async function FeaturedStackSection() {
   const tProjects = await getTranslations("projects")
   // Object namespace — typed keys only cover leaf messages.
   const roleMessages = t.raw("roles" as Parameters<typeof t.raw>[0]) as Record<string, string>
-  const roles = Object.fromEntries(
-    [...PRIMARY, ...PRODUCTION_EXPERIENCE, ...AI_SYSTEMS, ...ADDITIONAL]
-      .map((name) => [skillKey(name), roleMessages[skillKey(name)]] as const)
-      .filter((entry): entry is readonly [string, string] => Boolean(entry[1]))
-  )
+  const groups = [
+    { title: t("primary"), status: t("primaryStatus"), items: PRIMARY },
+    { title: t("productionExperience"), status: t("productionStatus"), items: PRODUCTION_EXPERIENCE },
+    { title: t("aiSystems"), status: t("aiStatus"), items: AI_SYSTEMS },
+    { title: t("additional"), status: t("additionalStatus"), items: ADDITIONAL },
+  ].map(({ title, status, items }) => ({
+    title,
+    status,
+    tools: items.map((name) => ({ name, role: roleMessages[skillKey(name)] })),
+  }))
 
   return (
     <section
       id="stack"
       data-screen
-      className={`page-section box-border content-start gap-y-7 pt-10 pb-24 sm:gap-y-8 sm:pt-12 lg:grid-rows-[auto_minmax(0,1fr)_auto] lg:gap-y-5 lg:py-8 [@media(min-width:1024px)_and_(max-height:50rem)]:gap-y-3 [@media(min-width:1024px)_and_(max-height:50rem)]:py-6 ${VIEWPORT_SECTION}`}
+      className={`page-section box-border content-start gap-y-5 pt-10 pb-10 sm:gap-y-8 sm:pt-12 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-5 lg:py-8 [@media(min-width:1024px)_and_(max-height:50rem)]:gap-y-3 [@media(min-width:1024px)_and_(max-height:50rem)]:py-6 ${VIEWPORT_SECTION}`}
     >
       <SectionWatermark index={4} />
       <SectionHeading
@@ -73,28 +79,12 @@ export async function FeaturedStackSection() {
       />
 
       <SkillStackExplorer
-        primary={PRIMARY}
-        productionExperience={PRODUCTION_EXPERIENCE}
-        aiSystems={AI_SYSTEMS}
-        additional={ADDITIONAL}
-        roles={roles}
+        groups={groups}
+        usedIn={t("usedIn")}
         aiProjects={AI_PROJECT_IDS.map((id) => ({
           id,
           title: tProjects(`items.${id}.title`),
         }))}
-        labels={{
-          primary: t("primary"),
-          productionExperience: t("productionExperience"),
-          aiSystems: t("aiSystems"),
-          additional: t("additional"),
-          primaryStatus: t("primaryStatus"),
-          productionStatus: t("productionStatus"),
-          aiStatus: t("aiStatus"),
-          additionalStatus: t("additionalStatus"),
-          pipelineIn: t("pipelineIn"),
-          pipelineOut: t("pipelineOut"),
-          usedIn: t("usedIn"),
-        }}
       />
     </section>
   )

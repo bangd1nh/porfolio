@@ -269,7 +269,23 @@
           "highlight3": "Ship responsive UI và SEO lên production cùng team 3 người."
         },
         "highlights": {
-          "shipped": "Storefront Next.js App Router: scent quiz, catalog/cart động, hook checkout và section editorial/sản phẩm từ CMS với layout primitive tái sử dụng.",
+          "shipped": {
+            "lead": "Storefront Next.js App Router",
+            "items": [
+              {
+                "title": "Trắc nghiệm mùi hương"
+              },
+              {
+                "title": "Danh mục và giỏ hàng động"
+              },
+              {
+                "title": "Hook thanh toán"
+              },
+              {
+                "title": "Nội dung và sản phẩm từ CMS với bố cục tái sử dụng"
+              }
+            ]
+          },
           "decisions": "Server Components + fetch theo route; REST có Zod validation; state machine quiz accessible; xử lý loading/empty/error bền vững cho payload headless CMS.",
           "impact": "Ra mắt production với UI kit responsive, media tối ưu và kiến trúc component team mở rộng mà không phải thiết kế lại trang."
         }
@@ -281,15 +297,83 @@
         "role": "Fullstack developer · PIC ATS platform",
         "summary": "Nền tảng tuyển dụng tech dựa trên giới thiệu: uctalent.io là job board cho talent và người giới thiệu; business.uctalent.io là Smart ATS để công ty đăng job, quản lý pipeline ứng viên, lên lịch phỏng vấn và mua gói.",
         "bullets": {
-          "highlight1": "Subscription: nâng gói có trừ phần chưa dùng, gia hạn bằng thẻ đã lưu, ân hạn, hủy gói, đổi gói từ kỳ sau và giới hạn seat.",
-          "highlight2": "Lên lịch phỏng vấn và gửi email ứng viên qua Google Calendar và Gmail đã kết nối của recruiter, kèm trang public để xác nhận / đổi giờ.",
-          "highlight3": "Pipeline AI: trích xuất và đánh giá CV bằng Gemini, embedding, tìm job tương tự và gợi ý job RAG có re-rank.",
-          "highlight4": "Bảo hành và chi trả thưởng giới thiệu, sửa / đăng lại job có duyệt bản sửa, tách trạng thái ATS khỏi job board kèm admin duyệt."
+          "highlight1": "Tính phần phí còn lại khi nâng gói giữa kỳ và cảnh báo khi số ghế đang dùng vượt hạn mức gói mới.",
+          "highlight2": "Cho phép nhà tuyển dụng gửi hai lựa chọn giờ phỏng vấn để ứng viên tự xác nhận hoặc đề xuất giờ mới.",
+          "highlight3": "Kết hợp đánh giá CV bằng Gemini với tìm kiếm theo ngữ nghĩa để gợi ý việc làm phù hợp với từng hồ sơ.",
+          "highlight4": "Cho phép từng công ty tùy chỉnh quy trình tuyển dụng mà không làm thay đổi trạng thái tin công khai."
         },
         "highlights": {
-          "shipped": "Billing (nâng gói, gia hạn, ân hạn, hủy, đổi gói, seat quota, lịch sử quota, thông tin VAT); lên lịch phỏng vấn với Google Calendar; email ứng viên và email từ chối gửi qua Gmail; chia sẻ job cho hiring team và mời thành viên; talent pool của công ty; bảo hành giới thiệu, chi trả và hóa đơn admin; banner consent GA4/GTM; form xóa dữ liệu và các trang trust.",
+          "shipped": {
+            "lead": "",
+            "items": [
+              {
+                "title": "Subscription & quota",
+                "description": "Nâng gói có khấu trừ, đổi gói kỳ sau, tự gia hạn, nhắc phí, ân hạn và hủy gói. Theo dõi số tài khoản tuyển dụng, lịch sử hạn mức, biên nhận 9Pay và thông tin VAT."
+              },
+              {
+                "title": "Quy trình tuyển dụng tùy chỉnh",
+                "description": "Mỗi công ty có thể thêm, sắp xếp và lưu trữ các vòng tuyển dụng trên bảng Kanban, chia nhỏ từng vòng và theo dõi số ứng viên ở mỗi bước."
+              },
+              {
+                "title": "Đăng và duyệt tin tuyển dụng",
+                "description": "Tách trạng thái tuyển dụng nội bộ khỏi trạng thái tin công khai. Hỗ trợ đăng ẩn tên công ty, sửa tin qua bước duyệt và đăng lại từ tin cũ."
+              },
+              {
+                "title": "Phân quyền nhóm tuyển dụng",
+                "description": "Mời thành viên vào từng vị trí và phân quyền theo vai trò. Khi một người rời công ty, hệ thống thu hồi quyền truy cập và chuyển các vị trí họ phụ trách cho chủ tài khoản."
+              },
+              {
+                "title": "Kho ứng viên của công ty",
+                "description": "Cho phép thêm ứng viên từ CV, xem trước và sửa thông tin trích xuất, ghi nhận nguồn hồ sơ và xuất danh sách đã chọn sang CSV hoặc Excel."
+              },
+              {
+                "title": "Đánh giá CV bằng AI",
+                "description": "Dùng Gemini để trích xuất kinh nghiệm và đánh giá mức độ phù hợp. Khi yêu cầu tuyển dụng thay đổi, hệ thống đánh dấu kết quả cũ để nhà tuyển dụng có thể chạy lại."
+              },
+              {
+                "title": "Tìm kiếm và gợi ý việc làm",
+                "description": "Tạo vector cho CV và tin tuyển dụng để tìm việc tương tự. Quy trình RAG truy xuất và xếp hạng lại các vị trí theo hồ sơ ứng viên."
+              },
+              {
+                "title": "Lịch phỏng vấn",
+                "description": "Kết nối Google Calendar và Outlook để xem giờ bận, giữ một hoặc hai khung giờ và tạo liên kết họp Teams. Ứng viên có thể xác nhận hoặc đề xuất giờ khác."
+              },
+              {
+                "title": "Email cho ứng viên",
+                "description": "Gửi thư từ Gmail hoặc Outlook của nhà tuyển dụng, gợi ý nội dung khi chuyển vòng hay từ chối và lưu lịch sử email trong hồ sơ ứng viên."
+              },
+              {
+                "title": "Thưởng giới thiệu ứng viên",
+                "description": "Cố định điều khoản tại thời điểm giới thiệu. Người giới thiệu theo dõi thời hạn bảo hành và các mốc nhận thưởng. Quản trị viên xử lý hóa đơn và chi trả sớm."
+              },
+              {
+                "title": "Thưởng giới thiệu doanh nghiệp",
+                "description": "Ghi nhận thưởng theo từng mốc khi công ty được mời hoàn thiện hồ sơ, đăng tin đầu tiên, mua gói trả phí hoặc tuyển được người đầu tiên."
+              },
+              {
+                "title": "Hồ sơ và đơn ứng tuyển",
+                "description": "Cho phép ứng viên liên kết tài khoản với hồ sơ có sẵn, cập nhật học vấn và kinh nghiệm, theo dõi đơn ứng tuyển và giới thiệu người khác ngay từ thẻ việc làm."
+              },
+              {
+                "title": "Công cụ quản trị",
+                "description": "Xây các màn hình tra cứu người dùng, ứng viên, tin tuyển dụng, đơn ứng tuyển và lượt giới thiệu. Cho phép quản trị viên quản lý gói của từng công ty."
+              },
+              {
+                "title": "Bài viết và nội dung hỗ trợ",
+                "description": "Xây trang FAQ, tìm kiếm và lọc bài viết theo chủ đề hoặc nhóm độc giả. Bổ sung mục tóm tắt, sơ đồ trang và chuyển hướng cho bài đã lưu trữ."
+              },
+              {
+                "title": "Đo lường và quản lý cookie",
+                "description": "Tích hợp GA4 qua Google Tag Manager trên cả hai trang, ghi nhận lượt xem và nguồn giới thiệu theo lựa chọn cookie của người dùng."
+              },
+              {
+                "title": "Quyền riêng tư và xóa dữ liệu",
+                "description": "Xây các trang chính sách và quy trình yêu cầu xóa dữ liệu, từ biểu mẫu công khai và xác nhận qua email đến màn hình xử lý của quản trị viên."
+              }
+            ]
+          },
           "decisions": "Tách vòng đời ATS (jobs.ats_status) khỏi hiển thị job board kèm migrate dữ liệu; lưu snapshot câu hỏi screening theo từng đơn ứng tuyển để job bị sửa thì đánh dấu điểm AI cũ; khóa điều khoản thưởng tại thời điểm giới thiệu; trang public dùng token cho ứng viên và khách hàng; module NestJS theo DDD hexagonal; chuẩn hóa lỗi 5xx kèm request ID.",
-          "impact": "Recruiter đi từ đăng job đến lên lịch phỏng vấn trong một workspace, gói trả phí tự gia hạn và nâng cấp không cần vận hành tay, người giới thiệu thấy điều khoản thưởng không đổi sau khi giới thiệu."
+          "impact": "Nhà tuyển dụng quản lý hồ sơ, đánh giá CV và hẹn phỏng vấn ngay trong Smart ATS. Ứng viên tự chọn giờ phù hợp, còn người giới thiệu có thể theo dõi khoản thưởng theo đúng điều khoản ban đầu."
         }
       },
       "unchainlabs": {
@@ -304,7 +388,29 @@
           "highlight3": "Ra mắt production sẵn SEO — editor publish không cần redeploy frontend."
         },
         "highlights": {
-          "shipped": "Site marketing Next.js, content type Strapi, section dynamic zone, workflow media library, API contact có validation và luồng preview cho editor.",
+          "shipped": {
+            "lead": "",
+            "items": [
+              {
+                "title": "Site marketing Next.js"
+              },
+              {
+                "title": "Content type Strapi"
+              },
+              {
+                "title": "Section dynamic zone"
+              },
+              {
+                "title": "Workflow media library"
+              },
+              {
+                "title": "API liên hệ có kiểm tra dữ liệu"
+              },
+              {
+                "title": "Xem trước nội dung cho biên tập viên"
+              }
+            ]
+          },
           "decisions": "SSR/SSG hybrid với HTML semantic; RBAC Strapi cho role editor; CMS trên PostgreSQL với content model an toàn khi migrate; sitemap, robots, Open Graph và config theo môi trường.",
           "impact": "Site production sẵn sàng SEO — team không dev publish trang có cấu trúc mà không cần redeploy frontend."
         }
@@ -321,7 +427,32 @@
           "highlight3": "Deploy capstone lên AWS với Docker, JWT/OAuth và repo frontend/backend tách biệt."
         },
         "highlights": {
-          "shipped": "Hồ sơ gia sư/học viên, đặt lịch, quản lý buổi học, PayOS checkout, JWT + Google OAuth, upload file S3 và nhắn tin Socket.io với cập nhật booking realtime.",
+          "shipped": {
+            "lead": "",
+            "items": [
+              {
+                "title": "Hồ sơ gia sư và học viên"
+              },
+              {
+                "title": "Đặt lịch"
+              },
+              {
+                "title": "Quản lý buổi học"
+              },
+              {
+                "title": "Thanh toán qua PayOS"
+              },
+              {
+                "title": "JWT và Google OAuth"
+              },
+              {
+                "title": "Tải tệp lên S3"
+              },
+              {
+                "title": "Nhắn tin qua Socket.io và cập nhật lịch đặt theo thời gian thực"
+              }
+            ]
+          },
           "decisions": "Collection MongoDB có index query; OpenAI embeddings + worker BullMQ trên Redis cho matching bất đồng bộ; middleware auth Express; deploy Docker lên AWS với secret theo môi trường.",
           "impact": "Capstone ship lên AWS với chat/booking realtime, matching AI qua queue và codebase React + Express tách repo sẵn sàng iterate."
         }

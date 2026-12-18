@@ -2,15 +2,16 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { hasLocale } from "next-intl"
-import { getTranslations, setRequestLocale } from "next-intl/server"
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
 
 import { CustomCursor } from "@/components/atoms/custom-cursor"
-import { DotField } from "@/components/atoms/dot-field"
 import { Marquee } from "@/components/atoms/marquee"
 import { PageGrid } from "@/components/atoms/page-grid"
 import { SkillIcon } from "@/components/atoms/skill-icon"
 import { SplitWords } from "@/components/atoms/split-words"
+import { TiltStage } from "@/components/atoms/tilt-stage"
+import { CinematicWorld } from "@/components/three/cinematic-world"
 import { CaseStudyToc } from "@/components/molecules/case-study-toc"
 import { HeroReveal } from "@/components/molecules/hero-reveal"
 import { sortStackForHr } from "@/components/molecules/project-details-panel"
@@ -24,6 +25,7 @@ import {
   getProjectById,
   isProjectId,
   mapProjectDetail,
+  type ShippedWork,
 } from "@/lib/project-content"
 import { buildPageMetadata } from "@/lib/seo"
 
@@ -33,18 +35,6 @@ type PageProps = {
 
 const pad = (value: number) => String(value).padStart(2, "0")
 const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
-
-/** "Lead: a, b and c." → { lead, items } — powers the deliverables grid. */
-function splitDeliverables(text: string) {
-  const colon = text.indexOf(":")
-  const lead = colon > 0 ? text.slice(0, colon).trim() : null
-  const body = (colon > 0 ? text.slice(colon + 1) : text).trim().replace(/\.$/, "")
-  const items = body
-    .split(/,\s*(?:(?:và|and)\s+)?|\s+(?:và|and)\s+/)
-    .map((item) => item.trim())
-    .filter(Boolean)
-  return { lead, items }
-}
 
 /** Decisions copy is a semicolon list — one card per decision. */
 function splitDecisions(text: string) {
@@ -98,8 +88,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   if (!project) notFound()
 
   const t = await getTranslations("projects")
-  const detail = mapProjectDetail(project, (key, values) =>
-    t(key as Parameters<typeof t>[0], values)
+  const messages = await getMessages()
+  const highlights = messages.projects.items[project.id].highlights
+  const shipped: ShippedWork = highlights.shipped
+  const grouped = shipped.items.some((item) => item.description)
+  const detail = mapProjectDetail(
+    project,
+    (key, values) => t(key as Parameters<typeof t>[0], values),
+    shipped
   )
 
   const index = projectsContent.findIndex((item) => item.id === project.id)
@@ -114,13 +110,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const stack = sortStackForHr(detail.stack)
   const primaryLive = detail.liveLinks[0]
 
-  const caseText = (key: string) =>
-    project.highlightKeys.includes(key)
-      ? t(`items.${project.id}.highlights.${key}` as Parameters<typeof t>[0])
-      : ""
-  const shipped = splitDeliverables(caseText("shipped"))
-  const decisions = splitDecisions(caseText("decisions"))
-  const impact = caseText("impact")
+  const decisions = splitDecisions(highlights.decisions)
+  const impact = highlights.impact
 
   const chapters = [
     { id: "highlights", label: t("keyHighlights") },
@@ -139,19 +130,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <div className="relative min-h-full">
-      <DotField />
+      <CinematicWorld />
       <SiteDock />
       <CustomCursor />
       <PageMotion />
       <PageGrid className="relative z-10">
         <main className="contents">
           {/* ——— Hero ——— */}
-          <section className="page-section relative isolate min-h-svh content-start gap-y-8 overflow-x-clip pt-8 pb-10 lg:grid-rows-[auto_minmax(0,1fr)_auto] lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+1.5rem)] short:gap-y-5 short:pb-6">
+          <section className="page-section relative isolate min-h-svh content-start gap-y-6 overflow-x-clip pt-5 pb-8 sm:gap-y-8 sm:pt-8 sm:pb-10 lg:grid-rows-[auto_minmax(0,1fr)_auto] lg:pt-[calc(var(--site-dock-height)+var(--site-dock-offset)+1.5rem)] short:gap-y-5 short:pb-6">
             <nav className="col-span-10 flex flex-wrap items-center justify-between gap-3">
               <Button
                 variant="outline"
                 size="sm"
-                className="group min-h-10 rounded-none px-4"
+                data-magnetic
+                className="group min-h-11 px-3 sm:px-4 lg:min-h-10"
                 nativeButton={false}
                 render={<TransitionLink href="/#projects" prefetch={false} />}
               >
@@ -163,16 +155,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {t("backToWork")}
               </Button>
               <p className="font-mono text-[11px] text-muted-foreground">
-                {t("caseStudyLabel")}
-                <span className="mx-2 text-primary" aria-hidden>
-                  /
+                <span className="hidden sm:inline">
+                  {t("caseStudyLabel")}
+                  <span className="mx-2 text-primary" aria-hidden>/</span>
                 </span>
                 <span className="text-foreground">{pad(index + 1)}</span> / {pad(total)}
               </p>
             </nav>
 
-            <HeroReveal className="col-span-10 grid min-h-0 grid-cols-10 content-center gap-x-[var(--page-col-gap)] gap-y-10">
-              <div className="col-span-10 grid min-w-0 content-center gap-6 lg:col-span-6 lg:pr-6 short:gap-4">
+            <HeroReveal className="col-span-10 grid min-h-0 grid-cols-10 content-center gap-x-[var(--page-col-gap)] gap-y-6 sm:gap-y-10">
+              <div className="col-span-10 grid min-w-0 content-center gap-4 sm:gap-6 lg:col-span-6 lg:pr-6 short:gap-4">
                 <p
                   data-hero-reveal
                   className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground"
@@ -187,7 +179,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </p>
                 <h1
                   data-hero-headline
-                  className="font-heading text-[clamp(2.1rem,min(6vw,9svh),5.5rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance [overflow-wrap:anywhere]"
+                  className="font-heading text-[clamp(1.65rem,8vw,2.6rem)] sm:text-[clamp(2.1rem,min(6vw,9svh),5.5rem)] leading-[1.02] font-bold tracking-[-0.04em] text-balance [overflow-wrap:anywhere]"
                 >
                   <SplitWords text={detail.title} />
                 </h1>
@@ -208,7 +200,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <span key={link.url} className="inline-flex">
                       <Button
                         variant={linkIndex === 0 ? "default" : "outline"}
-                        className="min-h-11 rounded-none px-5"
+                        data-magnetic
+                        className="min-h-11 px-3 max-sm:text-[11px] max-sm:tracking-wider sm:px-5"
                         nativeButton={false}
                         render={<a href={link.url} target="_blank" rel="noopener noreferrer" />}
                       >
@@ -221,7 +214,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <span key={link.url} className="inline-flex">
                       <Button
                         variant="outline"
-                        className="min-h-11 rounded-none px-5"
+                        data-magnetic
+                        className="min-h-11 px-3 max-sm:text-[11px] max-sm:tracking-wider sm:px-5"
                         nativeButton={false}
                         render={<a href={link.url} target="_blank" rel="noopener noreferrer" />}
                       >
@@ -233,55 +227,58 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div data-hero-reveal className="col-span-10 grid min-h-0 lg:col-span-4">
-                <article
-                  className="grid min-h-[20rem] grid-rows-[auto_minmax(0,1fr)_auto] border-3 border-border-brutal bg-card shadow-brutal lg:h-full lg:max-h-[34rem] lg:min-h-[18rem]"
-                >
-                  <header className="flex items-center gap-3 border-b-2 border-border-brutal px-4 py-2.5">
-                    <span className="flex gap-1.5" aria-hidden>
-                      <span className="size-2.5 bg-primary" />
-                      <span className="size-2.5 border border-foreground/40" />
-                      <span className="size-2.5 border border-foreground/40" />
-                    </span>
-                    <span className="min-w-0 flex-1 truncate border border-foreground/15 px-2.5 py-1 font-mono text-[11px] text-foreground">
-                      <span className="text-foreground/40">https://</span>
-                      {primaryLive ? hostOf(primaryLive.url) : ""}
-                    </span>
-                  </header>
-                  <a
-                    href={primaryLive?.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor-label={t("cursorLive")}
-                    aria-label={`${t("live")}: ${detail.title}`}
-                    className="work-stage-media relative grid min-h-0 place-items-center overflow-hidden"
+              <div data-hero-reveal className="col-span-10 grid min-h-0 min-w-0 grid-cols-1 lg:col-span-4">
+                <TiltStage maxTilt={5} className="h-full min-h-0">
+                  <article
+                    data-spotlight
+                    className="studio-panel studio-reticle grid min-h-[16rem] grid-cols-1 grid-rows-[auto_minmax(8rem,1fr)_auto] sm:min-h-[20rem] overflow-hidden rounded-[var(--radius)] lg:h-full lg:max-h-[34rem] lg:min-h-[18rem]"
                   >
-                    <span className="work-stage-number" aria-hidden>
-                      {pad(index + 1)}
-                    </span>
-                    <span className="work-stage-sticker case-sticker relative grid place-items-center">
-                      <Image
-                        src={detail.icon}
-                        alt={`${detail.title} logo`}
-                        width={360}
-                        height={220}
-                        unoptimized
-                        priority
-                        className="h-auto max-h-28 w-auto max-w-[12rem] object-contain short:max-h-20"
-                      />
-                    </span>
-                  </a>
-                  <ul className="flex flex-wrap gap-1.5 border-t-2 border-border-brutal px-4 py-3">
-                    {proof.map((item) => (
-                      <li
-                        key={item}
-                        className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                    <header className="flex items-center gap-2 border-b border-border px-3 py-2.5 sm:gap-3 sm:px-4">
+                      <span className="flex gap-1.5" aria-hidden>
+                        <span className="size-2 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
+                        <span className="size-2 rounded-full border border-foreground/30" />
+                        <span className="size-2 rounded-full border border-foreground/30" />
+                      </span>
+                      <span className="min-w-0 flex-1 truncate rounded-[var(--radius)] border border-foreground/15 bg-background/30 px-2.5 py-1 font-mono text-[11px] text-foreground">
+                        <span className="hidden text-muted-foreground sm:inline dark:text-foreground/40">https://</span>
+                        {primaryLive ? hostOf(primaryLive.url) : ""}
+                      </span>
+                    </header>
+                    <a
+                      href={primaryLive?.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor-label={t("cursorLive")}
+                      aria-label={`${t("live")}: ${detail.title}`}
+                      className="work-stage-media relative grid min-h-0 place-items-center overflow-hidden"
+                    >
+                      <span className="work-stage-number" aria-hidden>
+                        {pad(index + 1)}
+                      </span>
+                      <span className="work-stage-sticker case-sticker relative grid place-items-center">
+                        <Image
+                          src={detail.icon}
+                          alt={`${detail.title} logo`}
+                          width={360}
+                          height={220}
+                          unoptimized
+                          priority
+                          className="h-auto max-h-28 w-auto max-w-[12rem] object-contain short:max-h-20"
+                        />
+                      </span>
+                    </a>
+                    <ul className="flex flex-wrap gap-1.5 border-t border-border px-4 py-3">
+                      {proof.map((item) => (
+                        <li
+                          key={item}
+                          className="border border-primary/60 bg-primary/10 px-2 py-0.5 font-mono text-[10px] font-semibold"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </TiltStage>
               </div>
             </HeroReveal>
 
@@ -317,7 +314,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* ——— Chapters ——— */}
-          <section className="page-section relative gap-y-10 py-16 lg:py-24">
+          <section className="page-section relative gap-y-10 py-10 sm:py-16 lg:py-24">
             <aside className="col-span-10 hidden lg:col-span-3 lg:block">
               <CaseStudyToc
                 label={t("contents")}
@@ -326,13 +323,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               />
             </aside>
 
-            <div className="col-span-10 grid gap-20 lg:col-span-7 lg:gap-28">
+            <div className="col-span-10 grid min-w-0 gap-12 [overflow-wrap:anywhere] sm:gap-20 lg:col-span-7 lg:gap-28">
               <Chapter id="highlights" index={1} label={chapters[0]!.label}>
                 <ol data-reveal-group className="grid gap-3 sm:grid-cols-2">
                   {detail.bullets.map((bullet, bulletIndex) => (
                     <li
                       key={bullet}
-                      className="case-card grid content-start gap-4 border-3 border-border-brutal bg-card p-5 shadow-brutal-sm sm:[&:last-child:nth-child(odd)]:col-span-2"
+                      data-spotlight
+                      className="case-card studio-panel grid content-start gap-4 rounded-[var(--radius)] p-5 sm:[&:last-child:nth-child(odd)]:col-span-2"
                     >
                       <span className="font-heading text-4xl leading-none font-bold tracking-tighter text-primary">
                         {pad(bulletIndex + 1)}
@@ -358,17 +356,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <ul
                   data-reveal-group
                   data-reveal-stagger="0.04"
-                  className="grid grid-cols-1 border-t-2 border-l-2 border-border-brutal sm:grid-cols-2 xl:grid-cols-3"
+                  className={grouped
+                    ? "grid grid-cols-1 gap-x-8 sm:grid-cols-2"
+                    : "grid grid-cols-1 border-t-2 border-l-2 border-border-brutal sm:grid-cols-2 xl:grid-cols-3"}
                 >
-                  {shipped.items.map((item, itemIndex) => (
+                  {shipped.items.map(({ title, description }, itemIndex) => (
                     <li
-                      key={item}
-                      className="skill-wipe grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-2 border-r-2 border-b-2 border-border-brutal px-4 py-4 text-sm font-semibold sm:text-base"
+                      key={title}
+                      className={grouped
+                        ? "grid content-start gap-2 border-t border-border py-5"
+                        : "skill-wipe grid grid-cols-[2rem_minmax(0,1fr)] items-baseline gap-2 border-r-2 border-b-2 border-border-brutal px-4 py-4 text-sm font-semibold sm:text-base"}
                     >
-                      <span className="font-mono text-[10px] font-bold text-muted-foreground">
-                        {pad(itemIndex + 1)}
-                      </span>
-                      <span className="first-letter:uppercase">{item}</span>
+                      {description ? (
+                        <>
+                          <h3 className="flex items-baseline gap-3 font-heading text-lg leading-snug font-semibold tracking-tight">
+                            <span aria-hidden className="font-mono text-xs font-bold text-primary">
+                              {pad(itemIndex + 1)}
+                            </span>
+                            {title}
+                          </h3>
+                          <p className="text-sm leading-relaxed text-foreground/85">{description}</p>
+                        </>
+                      ) : (
+                        <>
+                          <span className="font-mono text-[10px] font-bold text-muted-foreground">
+                            {pad(itemIndex + 1)}
+                          </span>
+                          <span>{title}</span>
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -379,12 +395,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {decisions.map((decision, decisionIndex) => (
                     <li
                       key={decision}
-                      className="case-decision group/decision grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-b border-border py-6 first:border-t sm:grid-cols-[5rem_minmax(0,1fr)]"
+                      className="case-decision group/decision grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 sm:gap-4 border-b border-border py-6 first:border-t sm:grid-cols-[5rem_minmax(0,1fr)]"
                     >
-                      <span className="case-decision-index font-heading text-4xl leading-none font-bold tracking-tighter sm:text-5xl">
+                      <span className="case-decision-index font-heading text-3xl leading-none font-bold tracking-tighter sm:text-5xl">
                         {pad(decisionIndex + 1)}
                       </span>
-                      <p className="self-center font-heading text-lg leading-snug font-semibold tracking-tight first-letter:uppercase sm:text-xl">
+                      <p className="self-center font-heading text-base leading-snug font-semibold tracking-tight first-letter:uppercase sm:text-xl">
                         {decision}
                       </p>
                     </li>
@@ -393,7 +409,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </Chapter>
 
               <Chapter id="impact" index={4} label={chapters[3]!.label}>
-                <blockquote className="relative border-3 border-border-brutal bg-card p-6 shadow-brutal sm:p-10">
+                <blockquote
+                  data-spotlight
+                  className="studio-panel studio-reticle relative rounded-[var(--radius)] p-6 sm:p-10"
+                >
                   <span
                     className="absolute -top-7 left-6 font-heading text-8xl leading-none font-bold text-primary"
                     aria-hidden
@@ -418,7 +437,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   {stack.map((tech) => (
                     <li
                       key={tech}
-                      className="skill-wipe grid justify-items-start gap-4 border-2 border-border-brutal bg-card p-4 shadow-brutal-sm"
+                      data-spotlight
+                      className="skill-wipe studio-panel grid justify-items-start gap-3 rounded-[var(--radius)] p-3 sm:gap-4 sm:p-4"
                     >
                       <SkillIcon name={tech} className="size-6 text-muted-foreground" />
                       <span className="font-heading text-base font-semibold tracking-tight sm:text-lg">
@@ -438,7 +458,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               prefetch={false}
               data-cursor-label={t("cursorNext")}
               data-cursor-tone="dark"
-              className="case-next group/next relative col-span-10 grid gap-6 py-14 sm:py-20"
+              className="case-next group/next relative col-span-10 grid gap-4 py-10 sm:gap-6 sm:py-20"
             >
               <span className="relative z-1 flex items-center justify-between gap-4 font-mono text-[11px] text-muted-foreground transition-colors group-hover/next:text-primary-foreground">
                 <span>
@@ -451,10 +471,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 <span>{t(`items.${next.id}.descriptor`)}</span>
               </span>
               <span className="relative z-1 flex items-center justify-between gap-6">
-                <span className="min-w-0 font-heading text-[clamp(2.25rem,8vw,7.5rem)] leading-[0.95] font-bold tracking-[-0.05em] [overflow-wrap:anywhere] transition-colors group-hover/next:text-primary-foreground">
+                <span className="min-w-0 font-heading text-[clamp(1.375rem,6.3vw,2.25rem)] leading-[1.05] sm:text-[clamp(2.25rem,8vw,7.5rem)] sm:leading-[0.95] font-bold tracking-[-0.05em] [overflow-wrap:anywhere] transition-colors group-hover/next:text-primary-foreground">
                   {t(`items.${next.id}.title`)}
                 </span>
-                <span className="grid size-16 shrink-0 place-items-center border-3 border-border-brutal bg-card shadow-brutal transition-transform duration-500 group-hover/next:-rotate-45 sm:size-24">
+                <span className="grid size-12 shrink-0 place-items-center rounded-[var(--radius)] border border-border-brutal bg-card shadow-brutal transition-transform duration-500 group-hover/next:-rotate-45 sm:size-24">
                   <ArrowRight className="size-6 sm:size-9" aria-hidden />
                 </span>
               </span>
@@ -497,7 +517,7 @@ function Chapter({
   return (
     <section
       id={id}
-      className="grid scroll-mt-[calc(var(--site-dock-height)+var(--site-dock-offset)+2rem)] gap-8"
+      className="grid min-w-0 scroll-mt-4 gap-5 sm:gap-8 lg:scroll-mt-[calc(var(--site-dock-height)+var(--site-dock-offset)+2rem)]"
     >
       <header className="grid gap-3">
         <div data-reveal="up" className="flex items-center gap-3">

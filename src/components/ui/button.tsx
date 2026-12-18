@@ -4,20 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-none border-[length:var(--border-width-brutal)] border-border-brutal bg-clip-padding text-xs font-semibold tracking-widest whitespace-nowrap uppercase shadow-brutal-sm transition-[transform,box-shadow,background-color] duration-100 outline-none select-none motion-reduce:transition-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring hover:translate-x-px hover:translate-y-px hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive dark:aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+  "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-[var(--radius)] border border-border-brutal bg-clip-padding text-xs font-semibold tracking-[0.12em] whitespace-nowrap uppercase transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none select-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive dark:aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]",
+        default:
+          "border-primary/80 bg-primary text-primary-foreground shadow-[0_8px_28px_-8px_color-mix(in_oklch,var(--primary)_55%,transparent)] hover:bg-[var(--primary-hover)] hover:shadow-[0_12px_34px_-6px_color-mix(in_oklch,var(--primary)_70%,transparent)]",
         outline:
-          "bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "border-border-brutal bg-card text-foreground backdrop-blur-md hover:border-primary/60 hover:bg-muted/80 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "border-transparent shadow-none hover:translate-none hover:shadow-none hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground active:translate-none",
+          "border-transparent shadow-none hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
           "border-destructive bg-card text-destructive hover:bg-muted dark:border-destructive dark:bg-card dark:hover:bg-muted",
-        link: "border-transparent shadow-none text-primary underline underline-offset-4 hover:translate-none hover:shadow-none hover:underline",
+        link: "border-transparent shadow-none text-primary underline underline-offset-4 hover:underline",
       },
       size: {
         default:

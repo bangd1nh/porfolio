@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     globalNotFound: true,
+    cpus: 4,
   },
   images: {
     remotePatterns: [

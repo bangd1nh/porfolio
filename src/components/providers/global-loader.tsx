@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl"
 
 import { PortfolioBootLoader } from "@/components/molecules/portfolio-boot-loader"
 import { usePathname } from "@/i18n/navigation"
+import { getLenisInstance } from "@/lib/lenis-scroll"
 import {
   beginRouteLoaderTransition,
   clearRouteLoaderTransition,
@@ -22,8 +23,8 @@ import {
   setSessionValue,
 } from "@/lib/portfolio-loader-state"
 
-const BOOT_DURATION_MS = 650
-const EXIT_DURATION_MS = 180
+const BOOT_DURATION_MS = 450
+const EXIT_DURATION_MS = 160
 const SAFETY_TIMEOUT_MS = 6_000
 
 type LoaderPhase = "boot" | "exit"
@@ -146,6 +147,7 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
   }, [clearTimers, finishLoader, tLoader])
 
   useEffect(() => {
+    const pathChanged = browserPathRef.current !== window.location.pathname
     browserPathRef.current = window.location.pathname
 
     if (navigationKeyRef.current === null) {
@@ -200,6 +202,19 @@ export function GlobalLoaderProvider({ children }: { children: React.ReactNode }
     }
 
     navigationKeyRef.current = navigationKey
+    // The full-height page wrapper may still intersect the old viewport, so
+    // Next can retain the previous page's scroll position on forward navigation.
+    const anchor = document.getElementById(window.location.hash.slice(1))
+    if (pathChanged || anchor) {
+      const lenis = getLenisInstance()
+      const top = anchor ? anchor.getBoundingClientRect().top + window.scrollY : 0
+      if (lenis) {
+        lenis.resize()
+        lenis.scrollTo(top, { immediate: true, force: true })
+      } else {
+        window.scrollTo({ top, behavior: "instant" })
+      }
+    }
     if (!transitionActiveRef.current) startLoader()
     finishLoader()
   }, [finishLoader, navigationKey, revealSeenSession, startLoader])

@@ -33,7 +33,7 @@ export function HeroReveal({ children, className }: HeroRevealProps) {
       const mark = rootRef.current?.querySelector<HTMLElement>("[data-hero-mark]")
 
       if (reducedMotion) {
-        gsap.set([...items, headline, mark], { clearProps: "all" })
+        rootRef.current?.setAttribute("data-hero-ready", "")
         return
       }
 
@@ -48,10 +48,10 @@ export function HeroReveal({ children, className }: HeroRevealProps) {
       if (headline) {
         gsap.set(headline, { autoAlpha: 1 })
         tl.from(headline.querySelectorAll("[data-word]"), {
-          yPercent: 115,
-          rotate: 5,
-          duration: 1.1,
-          stagger: 0.05,
+          yPercent: 110,
+          rotate: 4,
+          duration: 0.85,
+          stagger: 0.04,
           clearProps: "transform",
         })
       }
@@ -59,23 +59,23 @@ export function HeroReveal({ children, className }: HeroRevealProps) {
       if (mark) {
         tl.from(
           mark,
-          { scaleX: 0, duration: 0.8, ease: "expo.inOut" },
-          headline ? 0.45 : 0
+          { scaleX: 0, duration: 0.65, ease: "expo.inOut" },
+          headline ? 0.3 : 0
         )
       }
 
       tl.fromTo(
         items,
-        { autoAlpha: 0, y: 24 },
+        { autoAlpha: 0, y: 20 },
         {
           autoAlpha: 1,
           y: 0,
-          duration: 0.8,
+          duration: 0.68,
           ease: "power3.out",
-          stagger: 0.06,
+          stagger: 0.045,
           clearProps: "transform,opacity,visibility",
         },
-        headline ? 0.35 : 0
+        headline ? 0.18 : 0
       )
     },
     {

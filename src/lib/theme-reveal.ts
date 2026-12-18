@@ -7,8 +7,8 @@ export type ResolvedThemeName = "light" | "dark"
 
 /** Destination surfaces — mirrors `:root` / `.dark` `--background` in globals.css. */
 export const THEME_BACKGROUNDS: Record<ResolvedThemeName, string> = {
-  light: "oklch(1 0 0)",
-  dark: "oklch(0.141 0 0)",
+  light: "oklch(0.975 0.004 95)",
+  dark: "oklch(0.115 0.012 260)",
 }
 
 export const THEME_REVEAL_MS = 600
