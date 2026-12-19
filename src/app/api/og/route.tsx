@@ -1,198 +1,87 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
 import { profileContent } from "@/data/profile"
 import { projectsContent, type ProjectId } from "@/data/projects"
+import { getSiteUrl } from "@/lib/site-url"
 import en from "@/messages/en.json"
 import vi from "@/messages/vi.json"
 
-export const runtime = "edge"
+export const runtime = "nodejs"
 
-const OG_WIDTH = 1200
-const OG_HEIGHT = 630
+const width = 1200
+const height = 630
+const gold = "#ffc400"
+const white = "#faf9f6"
+const muted = "#b6bfce"
+const host = getSiteUrl().hostname.replace(/^www\./, "")
 
-/** Mirrors the site's dark neo-brutal palette. */
-const C = {
-  bg: "#121212",
-  ink: "#faf8f0",
-  muted: "#9d998f",
-  line: "rgba(250, 248, 240, 0.18)",
-  yellow: "#f2c200",
-  black: "#000000",
-  white: "#ffffff",
+// Static Latin and Vietnamese instances of the site's variable Lexend font.
+// Satori needs a separate font file for each weight.
+const fonts = Promise.all(
+  (
+    [
+      { file: "Lexend-OG-480.ttf", weight: 400 },
+      { file: "Lexend-OG-730.ttf", weight: 700 },
+    ] as const
+  ).map(async ({ file, weight }) => ({
+    name: "Lexend",
+    data: await readFile(join(process.cwd(), "src/fonts", file)),
+    weight,
+    style: "normal" as const,
+  }))
+)
+
+// Pre-rendered frames from chapter-particles.ts. No WebGL or network calls
+// are needed when a social crawler requests an image.
+async function artwork(scene: "atom" | "stack" | ProjectId) {
+  const bytes = await readFile(join(process.cwd(), "src/app/api/og/artwork", scene + ".jpg"))
+  return `data:image/jpeg;base64,${bytes.toString("base64")}`
 }
 
-const HEADING = "Lexend"
-const MONO = "Roboto Mono"
-const PHOTO_PATH = "/profile/bang.jpg"
-const BARCODE = [3, 1, 2, 1, 4, 1, 1, 2, 3, 1, 2, 2, 1, 3, 1, 1, 4, 2, 1, 2, 3, 1, 1, 2, 2, 1, 3, 1]
-
-type Locale = "en" | "vi"
-type FontSpec = { name: string; data: ArrayBuffer; weight: 400 | 600 | 700 | 800; style: "normal" }
-
-function limit(value: string, maxLength: number) {
-  return value.length > maxLength ? `${value.slice(0, Math.max(0, maxLength - 1)).trim()}…` : value
+async function localImage(path: string) {
+  const bytes = await readFile(join(process.cwd(), "public", path))
+  const type = path.endsWith(".png") ? "png" : "jpeg"
+  return `data:image/${type};base64,${bytes.toString("base64")}`
 }
 
-const pad = (value: number) => String(value).padStart(2, "0")
-
-/**
- * Fetches a Google font subset containing only `text`. Without a browser UA
- * Google serves TTF, which Satori can read. Returns [] on failure so the image
- * still renders with the default font.
- */
-async function loadGoogleFont(
-  family: string,
-  weights: readonly FontSpec["weight"][],
-  text: string,
-): Promise<FontSpec[]> {
-  try {
-    const query = `family=${family.replace(/ /g, "+")}:wght@${weights.join(";")}&text=${encodeURIComponent(text)}`
-    const css = await (await fetch(`https://fonts.googleapis.com/css2?${query}`)).text()
-    const faces = [...css.matchAll(/font-weight:\s*(\d+);[\s\S]*?src:\s*url\((.+?)\)/g)]
-    return await Promise.all(
-      faces.map(async ([, weight, url]) => ({
-        name: family,
-        data: await (await fetch(url!)).arrayBuffer(),
-        weight: Number(weight) as FontSpec["weight"],
-        style: "normal" as const,
-      })),
-    )
-  } catch {
-    return []
-  }
-}
-
-/* ——— Shared pieces ——— */
-
-function Frame({
-  main,
-  aside,
-  mainWidth,
-  left,
-  right,
-  footerLeft,
-  footerRight,
-}: {
-  main: React.ReactNode
-  aside: React.ReactNode
-  /** Satori needs explicit widths — flex-grow alone collapses text columns. */
-  mainWidth: number
-  left: string
-  right: string
-  footerLeft: string
-  footerRight: string
-}) {
+function Identity({ name, label, photo }: { name: string; label: string; photo?: string }) {
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        position: "relative",
-        overflow: "hidden",
-        background: C.bg,
-        color: C.ink,
-        fontFamily: HEADING,
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          backgroundImage:
-            "radial-gradient(circle, rgba(250, 248, 240, 0.13) 1.4px, transparent 1.6px)",
-          backgroundSize: "24px 24px",
-        }}
-      />
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          position: "relative",
-          padding: "44px 56px 36px",
-        }}
-      >
+    <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+      {photo ? (
+        // eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img elements
+        <img
+          src={photo}
+          alt=""
+          width={72}
+          height={72}
+          style={{ objectFit: "cover", borderRadius: 36, border: `2px solid ${gold}` }}
+        />
+      ) : (
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            fontFamily: MONO,
-            fontSize: 16,
-            fontWeight: 700,
-            letterSpacing: "0.16em",
-            color: C.muted,
+            width: 15,
+            height: 15,
+            borderRadius: 8,
+            background: gold,
+            boxShadow: "0 0 18px #ffbf00",
           }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 12, height: 12, display: "flex", background: C.yellow }} />
-            <span style={{ color: C.ink }}>{left}</span>
-          </div>
-          <span>{right}</span>
-        </div>
-
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ width: mainWidth, display: "flex", flexDirection: "column" }}>{main}</div>
-          {aside}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            paddingTop: 18,
-            borderTop: `2px solid ${C.line}`,
-            fontFamily: MONO,
-            fontSize: 15,
-            fontWeight: 700,
-            letterSpacing: "0.14em",
-            color: C.muted,
-          }}
-        >
-          <span>{footerLeft}</span>
-          <span>{footerRight}</span>
-        </div>
-      </div>
+        />
+      )}
+      <span style={{ fontSize: 29, fontWeight: 700, letterSpacing: "-0.035em" }}>{name}</span>
+      <div style={{ width: 2, height: 24, background: "#48505f" }} />
+      <span style={{ fontSize: 22, color: muted }}>{label}</span>
     </div>
   )
 }
 
-function MonoLabel({ children, color = C.yellow }: { children: React.ReactNode; color?: string }) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 14,
-        fontFamily: MONO,
-        fontSize: 17,
-        fontWeight: 700,
-        letterSpacing: "0.16em",
-        color,
-      }}
-    >
-      {children}
-    </div>
-  )
-}
-
-/** Headline as wrapping words; the accent phrase gets the hero's yellow block. */
 function Headline({ text, accent, size }: { text: string; accent?: string; size: number }) {
-  const at = accent ? text.indexOf(accent) : -1
-  const before = at >= 0 ? text.slice(0, at) : text
-  const after = at >= 0 && accent ? text.slice(at + accent.length) : ""
-  const words = (value: string) => value.split(/\s+/).filter(Boolean)
+  // Keep compound phrases intact when Satori wraps a line.
+  const words = text
+    .replace("web systems", "web\u00a0systems")
+    .replace("ứng dụng", "ứng\u00a0dụng")
+    .split(/ +/)
 
   return (
     <div
@@ -200,548 +89,179 @@ function Headline({ text, accent, size }: { text: string; accent?: string; size:
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        columnGap: size * 0.26,
-        rowGap: size * 0.06,
+        columnGap: size * 0.24,
+        rowGap: size * 0.05,
         fontSize: size,
-        lineHeight: 1.04,
-        fontWeight: 800,
+        fontWeight: 700,
         letterSpacing: "-0.045em",
+        lineHeight: 1.05,
       }}
     >
-      {words(before).map((word, index) => (
-        <span key={`b-${index}`}>{word}</span>
-      ))}
-      {at >= 0 && accent ? (
-        <span
-          style={{
-            display: "flex",
-            background: C.yellow,
-            color: C.black,
-            padding: `0 ${size * 0.1}px`,
-            boxShadow: `6px 6px 0 ${C.black}`,
-          }}
-        >
-          {accent}
-        </span>
-      ) : null}
-      {words(after).map((word, index) =>
-        // Keep trailing punctuation glued to the accent block.
-        index === 0 && /^[.,!?]/.test(word) ? (
-          <span key={`a-${index}`} style={{ marginLeft: -size * 0.24 }}>
-            {word}
-          </span>
+      {words.map((word, i) =>
+        accent && word.replace(/\.$/, "") === accent ? (
+          <div key={i} style={{ display: "flex", alignItems: "center" }}>
+            <span
+              style={{
+                display: "flex",
+                padding: "0 8px",
+                borderRadius: 3,
+                color: "#090a0e",
+                background: gold,
+                boxShadow: "0 5px 30px -9px rgba(255,191,0,0.64)",
+              }}
+            >
+              {accent}
+            </span>
+            {word.slice(accent.length)}
+          </div>
         ) : (
-          <span key={`a-${index}`}>{word}</span>
-        ),
+          <span key={i}>{word}</span>
+        )
       )}
     </div>
   )
 }
 
-function IdCard({
-  photo,
-  name,
-  role,
-  label,
-  status,
-  facts,
-}: {
-  photo: string
-  name: string
-  role: string
-  label: string
-  status: string
-  facts: readonly { label: string; value: string }[]
-}) {
+function Footer({ location }: { location: string }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0 }}>
-      <div
-        style={{
-          width: 26,
-          height: 46,
-          display: "flex",
-          background: C.yellow,
-          border: `3px solid ${C.black}`,
-        }}
-      />
-      <div
-        style={{
-          width: 340,
-          display: "flex",
-          flexDirection: "column",
-          marginTop: -6,
-          background: C.white,
-          color: C.black,
-          border: `4px solid ${C.black}`,
-          boxShadow: `12px 12px 0 ${C.yellow}`,
-          transform: "rotate(-3deg)",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            background: C.yellow,
-            padding: "10px 16px",
-            fontFamily: MONO,
-            fontSize: 13,
-            fontWeight: 700,
-            letterSpacing: "0.16em",
-          }}
-        >
-          <span>{label.toUpperCase()}</span>
-          <div
-            style={{ width: 44, height: 8, display: "flex", borderRadius: 8, background: C.black }}
-          />
-          <span>DEV-012003</span>
-        </div>
-
-        <div style={{ display: "flex", gap: 16, padding: "18px 18px 14px" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img */}
-          <img
-            src={photo}
-            width={118}
-            height={148}
-            alt=""
-            style={{
-              objectFit: "cover",
-              border: `3px solid ${C.black}`,
-              boxShadow: `5px 5px 0 ${C.yellow}`,
-            }}
-          />
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              gap: 8,
-              flex: 1,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                fontSize: 26,
-                lineHeight: 1.08,
-                fontWeight: 800,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              {name}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontFamily: MONO,
-                fontSize: 12,
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                color: "#555",
-              }}
-            >
-              {role.toUpperCase()}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                fontFamily: MONO,
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.1em",
-              }}
-            >
-              <div
-                style={{
-                  width: 8,
-                  height: 8,
-                  display: "flex",
-                  background: C.yellow,
-                  border: `1px solid ${C.black}`,
-                }}
-              />
-              {status.toUpperCase()}
-            </div>
-          </div>
-        </div>
-
-        <div style={{ display: "flex", margin: "0 18px", border: `3px solid ${C.black}` }}>
-          {facts.map((fact, index) => (
-            <div
-              key={fact.label}
-              style={{
-                flex: 1,
-                display: "flex",
-                flexDirection: "column",
-                gap: 4,
-                padding: "8px 12px",
-                borderLeft: index > 0 ? `3px solid ${C.black}` : "none",
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: MONO,
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: "0.14em",
-                  color: "#666",
-                }}
-              >
-                {fact.label.toUpperCase()}
-              </span>
-              <span style={{ fontSize: 16, fontWeight: 600 }}>{fact.value}</span>
-            </div>
-          ))}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            padding: "14px 18px 16px",
-          }}
-        >
-          <div style={{ display: "flex", height: 30, gap: 2 }}>
-            {BARCODE.map((bar, index) => (
-              <div
-                key={index}
-                style={{
-                  width: bar,
-                  height: "100%",
-                  display: "flex",
-                  background: index % 2 === 0 ? C.black : "transparent",
-                }}
-              />
-            ))}
-          </div>
-          <span
-            style={{
-              fontFamily: MONO,
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.12em",
-              color: "#666",
-            }}
-          >
-            {role.split(" ")[0]?.toUpperCase()}
-          </span>
-        </div>
-      </div>
+    <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: muted }}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={gold} strokeWidth="2">
+        <path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      <span>{location}</span>
+      <div style={{ width: 42, height: 1, margin: "0 6px", background: "#647083" }} />
+      <span style={{ color: white }}>{host}</span>
     </div>
   )
 }
 
-function ProjectStage({ logo, host, index }: { logo: string; host: string; index: number }) {
+function ProjectLogo({ src }: { src: string }) {
   return (
     <div
       style={{
-        width: 420,
-        height: 380,
-        flexShrink: 0,
+        position: "absolute",
+        left: 820,
+        top: 235,
+        width: 160,
+        height: 160,
         display: "flex",
-        flexDirection: "column",
-        background: C.bg,
-        border: `4px solid ${C.black}`,
-        boxShadow: `12px 12px 0 ${C.yellow}`,
-        outline: `2px solid ${C.line}`,
+        alignItems: "center",
+        justifyContent: "center",
+        background: white,
+        borderRadius: 28,
+        boxShadow: "0 14px 45px rgba(0,0,0,0.6)",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          padding: "12px 16px",
-          borderBottom: `3px solid ${C.black}`,
-          background: "#1b1b1b",
-        }}
-      >
-        <div style={{ width: 11, height: 11, display: "flex", background: C.yellow }} />
-        <div style={{ width: 11, height: 11, display: "flex", border: `1px solid ${C.muted}` }} />
-        <div style={{ width: 11, height: 11, display: "flex", border: `1px solid ${C.muted}` }} />
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            marginLeft: 8,
-            padding: "5px 10px",
-            border: `1px solid ${C.line}`,
-            fontFamily: MONO,
-            fontSize: 13,
-            color: C.ink,
-          }}
-        >
-          <span style={{ color: C.muted }}>https://</span>
-          {host}
-        </div>
-      </div>
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          position: "relative",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundImage:
-            "radial-gradient(circle, rgba(250, 248, 240, 0.2) 1.4px, transparent 1.6px)",
-          backgroundSize: "16px 16px",
-        }}
-      >
-        <span
-          style={{
-            position: "absolute",
-            left: 18,
-            bottom: -36,
-            fontSize: 190,
-            fontWeight: 800,
-            letterSpacing: "-0.06em",
-            color: "rgba(250, 248, 240, 0.08)",
-          }}
-        >
-          {pad(index)}
-        </span>
-        <div
-          style={{
-            display: "flex",
-            padding: "22px 28px",
-            background: C.white,
-            border: `4px solid ${C.black}`,
-            boxShadow: `8px 8px 0 ${C.yellow}`,
-            transform: "rotate(-3deg)",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain img */}
-          <img src={logo} height={120} alt="" style={{ objectFit: "contain", maxWidth: 220 }} />
-        </div>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img elements */}
+      <img src={src} alt="" width={124} height={124} style={{ objectFit: "contain" }} />
     </div>
   )
 }
 
-/* ——— Route ——— */
+function limit(value: string, length: number) {
+  return value.length > length ? value.slice(0, length - 1).trimEnd() + "…" : value
+}
 
 export async function GET(request: Request) {
-  const url = new URL(request.url)
-  const locale: Locale = url.searchParams.get("locale") === "vi" ? "vi" : "en"
+  const params = new URL(request.url).searchParams
+  const locale = params.get("locale") === "vi" ? "vi" : "en"
   const messages = locale === "vi" ? vi : en
-  const path = url.searchParams.get("path") ?? "/"
-  const origin = url.origin
-  const host = url.host.replace(/^www\./, "")
-  const name = profileContent.name[locale]
-  const projectId = path.startsWith("/projects/") ? (path.split("/")[2] as ProjectId) : null
-  const project = projectId ? projectsContent.find((item) => item.id === projectId) : undefined
-
-  const idCard = (
-    <IdCard
-      photo={`${origin}${PHOTO_PATH}`}
-      name={name}
-      role={profileContent.role[locale]}
-      label={messages.profile.card.label}
-      status={messages.profile.card.status}
-      facts={[
-        { label: messages.profile.fields.birth, value: profileContent.birth },
-        { label: messages.profile.fields.location, value: profileContent.location[locale] },
-      ]}
-    />
-  )
-
-  let main: React.ReactNode
-  let aside: React.ReactNode
-  let mainWidth: number
-  let chrome: { left: string; right: string; footerLeft: string }
-  let text: string
-
-  if (project) {
-    const index = projectsContent.indexOf(project) + 1
-    const item = messages.projects.items[project.id]
-    const stack = project.stack.slice(0, 5)
-    chrome = {
-      left: `${messages.projects.caseStudyLabel.toUpperCase()} / ${pad(index)}`,
-      right: item.descriptor.toUpperCase(),
-      footerLeft: name.toUpperCase(),
-    }
-    text = [
-      item.title,
-      item.outcome,
-      stack.join(""),
-      chrome.left,
-      chrome.right,
-      chrome.footerLeft,
-      host,
-    ].join("")
-    mainWidth = 580
-    aside = (
-      <ProjectStage
-        logo={`${origin}${project.icon}`}
-        host={project.liveUrl.replace(/^https?:\/\//, "")}
-        index={index}
-      />
-    )
-    main = (
-      <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-        <MonoLabel>
-          <div style={{ width: 36, height: 2, display: "flex", background: C.yellow }} />
-          {project.period.toUpperCase()}
-        </MonoLabel>
-        <Headline text={limit(item.title, 48)} size={item.title.length > 24 ? 60 : 76} />
-        <div
-          style={{
-            display: "flex",
-            borderLeft: `6px solid ${C.yellow}`,
-            paddingLeft: 20,
-            fontSize: 28,
-            lineHeight: 1.3,
-            fontWeight: 600,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          {limit(item.outcome, 90)}
-        </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-          {stack.map((tech) => (
-            <div
-              key={tech}
-              style={{
-                display: "flex",
-                padding: "6px 12px",
-                border: `2px solid ${C.line}`,
-                fontFamily: MONO,
-                fontSize: 15,
-                fontWeight: 700,
-                color: C.ink,
-              }}
-            >
-              {tech}
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  } else if (path === "/") {
-    const hero = messages.hero
-    chrome = {
-      left: `${messages.site.name.toUpperCase()} / PORTFOLIO`,
-      right: `01 / ${pad(5)}`,
-      footerLeft: hero.technologies.toUpperCase(),
-    }
-    text = [
-      hero.headline,
-      hero.identityLabel,
-      name,
-      hero.availability,
-      chrome.left,
-      chrome.right,
-      chrome.footerLeft,
-      host,
-    ].join("")
-    mainWidth = 650
-    aside = idCard
-    main = (
-      <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        <MonoLabel>
-          01 / {hero.identityLabel.toUpperCase()}
-          <div style={{ width: 40, height: 2, display: "flex", background: C.muted }} />
-          <span style={{ color: C.muted }}>{name.toUpperCase()}</span>
-        </MonoLabel>
-        <Headline
-          text={hero.headline}
-          accent={hero.headlineAccent}
-          size={locale === "vi" ? 70 : 60}
-        />
-        <MonoLabel color={C.ink}>
-          <div style={{ width: 12, height: 12, display: "flex", background: C.yellow }} />
-          {hero.availability.toUpperCase()}
-        </MonoLabel>
-      </div>
-    )
-  } else {
-    const title = limit(url.searchParams.get("title")?.trim() || messages.metadata.title, 60)
-    const description = limit(
-      url.searchParams.get("description")?.trim() || messages.metadata.description,
-      140,
-    )
-    chrome = {
-      left: `${messages.site.name.toUpperCase()} / ${path.replace(/^\//, "").toUpperCase() || "PORTFOLIO"}`,
-      right: locale.toUpperCase(),
-      footerLeft: messages.hero.technologies.toUpperCase(),
-    }
-    text = [
-      title,
-      description,
-      chrome.left,
-      chrome.right,
-      chrome.footerLeft,
-      host,
-      messages.profile.card.label,
-      messages.profile.card.status,
-      messages.profile.fields.birth,
-      messages.profile.fields.location,
-      name,
-      profileContent.role[locale],
-      profileContent.location[locale],
-    ].join("")
-    mainWidth = 620
-    aside = idCard
-    main = (
-      <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-        <Headline text={title} size={title.length > 36 ? 56 : 68} />
-        <div
-          style={{
-            display: "flex",
-            maxWidth: 640,
-            fontSize: 24,
-            lineHeight: 1.45,
-            color: C.muted,
-            fontWeight: 600,
-          }}
-        >
-          {description}
-        </div>
-      </div>
-    )
-  }
-
-  // The ID card appears on home and generic pages; include its copy in the subset.
-  const cardText = [
-    messages.profile.card.label,
-    messages.profile.card.status,
-    messages.profile.fields.birth,
-    messages.profile.fields.location,
-    name,
-    profileContent.role[locale],
-    profileContent.location[locale],
-    profileContent.birth,
-    "DEV-012003",
-  ].join("")
-  const glyphs = [
-    ...new Set(`${text}${cardText}0123456789/·—…:. `.toUpperCase() + `${text}${cardText}`),
-  ].join("")
-
-  const [heading, mono] = await Promise.all([
-    loadGoogleFont(HEADING, [600, 800], glyphs),
-    loadGoogleFont(MONO, [700], glyphs),
+  const path = params.get("path")?.replace(/\/+$/, "") || "/"
+  const index = projectsContent.findIndex((item) => path === `/projects/${item.id}`)
+  const project = projectsContent[index]
+  const cv = path === "/cv"
+  const [background, image, faces] = await Promise.all([
+    artwork(project?.id ?? (cv ? "stack" : "atom")),
+    project ? localImage(project.icon) : cv ? localImage("/profile/bang.jpg") : undefined,
+    fonts,
   ])
 
+  const name = profileContent.name[locale]
+  const role = profileContent.role[locale]
+  const { hero } = messages
+  let label: string = role
+  let title = hero.headline
+  let accent: string | undefined = hero.headlineAccent
+  let size = locale === "vi" ? 74 : 54
+  let description: string | undefined
+  let kicker: string | undefined
+
+  if (project) {
+    const copy = messages.projects.items[project.id]
+    label = `${messages.projects.caseStudyLabel} / ${String(index + 1).padStart(2, "0")}`
+    title = project.id === "uctalent" ? "UCTalent" : copy.title
+    size = title.length > 10 ? 78 : 94
+    accent = undefined
+    kicker = copy.descriptor
+    description = copy.outcome
+  } else if (cv) {
+    label = messages.metadata.cv.title
+    title = role
+    accent = role.split(" ")[0]
+    size = 94
+    description = hero.technologies
+  } else if (path !== "/") {
+    label = "Portfolio"
+    title = limit(params.get("title")?.trim() || name, 50)
+    accent = undefined
+    size = title.length > 30 ? 46 : 62
+    description = limit(params.get("description")?.trim() || role, 100)
+  }
+
   return new ImageResponse(
-    <Frame
-      main={main}
-      aside={aside}
-      mainWidth={mainWidth}
-      left={chrome.left}
-      right={chrome.right}
-      footerLeft={chrome.footerLeft}
-      footerRight={host}
-    />,
+    <div
+      style={{
+        display: "flex",
+        width,
+        height,
+        position: "relative",
+        overflow: "hidden",
+        background: "#06070b",
+        fontFamily: "Lexend",
+        color: white,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img elements */}
+      <img
+        src={background}
+        alt=""
+        width={width}
+        height={height}
+        style={{ position: "absolute", top: 0, left: 0 }}
+      />
+      {project && image ? <ProjectLogo src={image} /> : null}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: 672,
+          padding: "54px 0 52px 64px",
+        }}
+      >
+        <Identity name={name} label={label} photo={cv ? image : undefined} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          {kicker ? <span style={{ fontSize: 24, color: gold }}>{kicker}</span> : null}
+          <Headline text={title} accent={accent} size={size} />
+          {description ? (
+            <div
+              style={{ display: "flex", width: 548, fontSize: 28, lineHeight: 1.35, color: muted }}
+            >
+              {description}
+            </div>
+          ) : null}
+        </div>
+        <Footer location={hero.location} />
+      </div>
+    </div>,
     {
-      width: OG_WIDTH,
-      height: OG_HEIGHT,
-      fonts: [...heading, ...mono],
+      width,
+      height,
+      fonts: faces,
       headers: {
         "Cache-Control": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
       },
-    },
+    }
   )
 }
