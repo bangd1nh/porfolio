@@ -48,24 +48,13 @@ export function getAlternateOpenGraphLocale(locale: Locale): "vi_VN" | "en_US" {
   return locale === "vi" ? "en_US" : "vi_VN"
 }
 
-export function getOgImageUrl(
-  locale: Locale,
-  extras?: { title: string; description: string; path?: string }
-): URL {
-  const ogImageUrl = new URL("/api/og", getSiteUrl())
-  ogImageUrl.searchParams.set("locale", locale)
-
-  if (extras?.path) {
-    // Picks the card variant: home hero, project case study, or generic page.
-    ogImageUrl.searchParams.set("path", extras.path)
-  }
-
-  if (extras) {
-    ogImageUrl.searchParams.set("title", extras.title)
-    ogImageUrl.searchParams.set("description", extras.description)
-  }
-
-  return ogImageUrl
+export function getOgImageUrl(locale: Locale, path: PageMetadataInput["path"] = "/"): URL {
+  const url = new URL("/api/og", getSiteUrl())
+  // Version the artwork separately from the page to refresh cached link previews.
+  url.searchParams.set("v", "2")
+  url.searchParams.set("locale", locale)
+  if (path !== "/") url.searchParams.set("path", path)
+  return url
 }
 
 export function buildPageMetadata({
@@ -76,7 +65,7 @@ export function buildPageMetadata({
   isAbsoluteTitle = false,
 }: PageMetadataInput): Metadata {
   const pagePath = resolvePagePath(locale, path)
-  const ogImageUrl = getOgImageUrl(locale, { title, description, path })
+  const ogImageUrl = getOgImageUrl(locale, path)
 
   return {
     title: isAbsoluteTitle ? { absolute: title } : title,
